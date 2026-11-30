@@ -1,0 +1,11 @@
+{
+  "titulo": "Deducción de intereses en contratos de construcción",
+  "subtitulo": "Nulidad de la limitación reglamentaria a la definición de ingresos devengados en etapa de construcción de contratos de concesión y APP",
+  "resumen": "Se demandó la nulidad del artículo 1.2.1.25.6 del Decreto Único Reglamentario (DUR) 1625 de 2016 y del Oficio DIAN 012212 de 2018. La norma reglamentaria preveía que los ingresos devengados por el concesionario en la etapa de construcción equivalían exactamente al monto total de los costos y gastos capitalizados como activo intangible para efectos fiscales, y que cualquier ingreso que no encajara en dicha definición debía realizarse de forma inmediata en el período gravable. La demandante alegó que el Gobierno excedió su facultad reglamentaria e infringió el artículo 32 del Estatuto Tributario, el cual creó un régimen especial de diferimiento fiscal —modelo de activo intangible y pasivo por ingresos diferidos— para no afectar el flujo de caja durante etapas improductivas. El Consejo de Estado declaró la nulidad de la norma reglamentaria y del concepto de la DIAN, al determinar que el reglamento hizo colisionar reglas legales especiales y alteró la dinámica fiscal del modelo de concesiones.",
+  "impacto": [
+    "Viabilidad de proyectos de infraestructura: Salvaguarda la liquidez y las tasas de retorno en proyectos de infraestructura (concesiones y APP), al impedir que se grave de forma anticipada, con el impuesto sobre la renta, los rendimientos o recursos antes de que las obras entren en etapa de operación.",
+    "Respeto a las reglas de causación diferida: Impide que los decretos reglamentarios fuercen la causación inmediata de ingresos que la ley diseñó para diferirse y amortizarse en línea recta a lo largo de la concesión."
+  ],
+  "area": "tributario",
+  "orden": 20
+}

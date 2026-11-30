@@ -1,0 +1,12 @@
+{
+  "titulo": "Impuesto de timbre para las sucesiones",
+  "subtitulo": "Alcance del impuesto de timbre en escrituras de enajenación de inmuebles: no sujeción de las sucesiones mortis causa e instrumentalidad fiduciaria",
+  "resumen": "VM Legal S.A.S. demandó diversos conceptos oficiales de la DIAN mediante los cuales la autoridad fiscal interpretó que el impuesto de timbre sobre escrituras públicas de «enajenación a cualquier título» de inmuebles de valor igual o superior a 20.000 UVT (adicionado por la Ley 2277 de 2022 al artículo 519 del Estatuto Tributario) gravaba también la transmisión por causa de muerte (sucesiones mortis causa), las adjudicaciones en liquidación de sociedades y las transferencias a patrimonios autónomos fiduciarios. La demandante argumentó que la sucesión mortis causa no constituye un acto voluntario de enajenación ni un negocio dispositivo del causante, y que los aportes fiduciarios se amparan en la transparencia fiscal sin configurar un verdadero tráfico patrimonial. El Consejo de Estado declaró la nulidad parcial de la doctrina de la DIAN en relación con las sucesiones por causa de muerte, al concluir que no son actos de enajenación, y declaró de oficio la excepción de cosa juzgada sobre las fiducias mercantiles, por haber sido anuladas en fallo previo. Asimismo, reiteró que la aportación fiduciaria en la que coinciden fideicomitente y beneficiario tiene un carácter meramente instrumental que no causa el tributo.",
+  "impacto": [
+    "Protección a las liquidaciones sucesorales: Evita la imposición del impuesto de timbre (tarifas que en el momento eran del 1,5 % o 3 %) en la formalización de escrituras públicas de partición y adjudicación de herencias, diferenciando legalmente el modo de adquirir por causa de muerte de los actos voluntarios de enajenación entre vivos.",
+    "Neutralidad del contrato fiduciario: Reafirma que la transferencia de bienes inmuebles a patrimonios autónomos fiduciarios en los que el constituyente es el propio beneficiario no causa impuesto de timbre, preservando la eficiencia de los vehículos de estructuración e inversión inmobiliaria.",
+    "Delimitación conceptual del hecho generador: Establece que la «enajenación a cualquier título», para efectos del impuesto de timbre, abarca transferencias voluntarias entre vivos, tanto a título oneroso como gratuito (donaciones y liquidación de sociedades), pero no se extiende a transferencias involuntarias mortis causa ni a traspasos puramente instrumentales."
+  ],
+  "area": "tributario",
+  "orden": 70
+}

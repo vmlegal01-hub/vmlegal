@@ -330,7 +330,7 @@ body.nav-locked { overflow: hidden; }
   margin-block: var(--sp-7) var(--sp-6);
 }
 @media (min-width: 860px) {
-  .filters { max-width: 560px; }
+  .filters { grid-template-columns: minmax(260px, 420px) auto 1fr; align-items: center; }
 }
 .filters__search { position: relative; }
 .filters__search svg {
@@ -983,3 +983,126 @@ body.nav-locked { overflow: hidden; }
 @media (min-width: 700px) {
   .story__text p, .legal p, .partner__bio { text-align: justify; hyphens: auto; }
 }
+
+
+/* =====================================================================
+   AJUSTES 2026-11-30 · comentarios del cliente (Excel de diseño)
+   ===================================================================== */
+
+/* ---------- Densidad: menos aire entre secciones y bloques ---------- */
+.section--tight { padding-block: clamp(1.75rem, 1rem + 2.5vw, 3rem); }
+.sec-head { margin-bottom: var(--sp-5); }
+.hero__inner { padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem) clamp(6rem, 4rem + 7vw, 9rem); }
+.p-hero { padding-block: clamp(2.5rem, 1.5rem + 4vw, 4.5rem) clamp(4.5rem, 3rem + 6vw, 7.5rem); }
+
+/* ---------- Textos explicativos justificados en todo el sitio ---------- */
+@media (min-width: 600px) {
+  main p:not(.eyebrow):not(.hero__kicker):not(.quick__kicker):not(.review__by):not(.profile__msg):not(.circulars__msg),
+  main li > span, .case__body li, .profile__block li, .csr p, .reviews blockquote p {
+    text-align: justify; hyphens: auto; -webkit-hyphens: auto;
+  }
+}
+
+/* ---------- Recurso de marca: la línea del logo bajo cada título ---------- */
+.section-title::after {
+  content: ""; display: block; width: 56px; height: 2px; margin-top: var(--sp-3);
+  background: linear-gradient(90deg, var(--vm-teal), rgba(0,143,187,0));
+}
+.story .section-title::after, .sec-head .section-title::after { margin-top: var(--sp-3); }
+
+/* ---------- Fotos reales en hero y cabeceras internas ---------- */
+.hero--foto {
+  background:
+    linear-gradient(90deg, rgba(18,70,111,.96) 0%, rgba(18,70,111,.8) 40%, rgba(18,70,111,.12) 100%),
+    url(../img/equipo/equipo-completo.jpg) center 35% / cover no-repeat,
+    var(--vm-navy);
+}
+.p-hero--foto {
+  background:
+    linear-gradient(90deg, rgba(18,70,111,.97) 0%, rgba(18,70,111,.82) 42%, rgba(18,70,111,.15) 100%),
+    var(--foto) center 30% / cover no-repeat,
+    var(--vm-navy);
+}
+@media (max-width: 699px) {
+  .hero--foto, .p-hero--foto { background-position: center, 60% 30%, center; }
+}
+
+/* ---------- Menú móvil: deja visibles el logo y el botón de cerrar ---------- */
+@media (max-width: 1023px) {
+  .nav { inset: 66px 0 0 auto; padding-top: var(--sp-5); box-shadow: -18px 18px 40px rgba(16,24,32,.14); }
+  .nav-scrim { inset: 66px 0 0 0; }
+  .site-header .burger[aria-expanded="true"] span { background: #fff; }
+  .site-header { z-index: 90; }
+}
+
+/* ---------- Equipo: fotos grupales y tarjetas por persona ---------- */
+.team-area { scroll-margin-top: 7rem; }
+.team-area + .team-area { margin-top: var(--sp-9); }
+.team-area__photo { margin-bottom: var(--sp-5); border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 16 / 7; background: var(--vm-mist); }
+.team-area__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.people { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+@media (min-width: 900px) { .people { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); } }
+.person { display: flex; flex-direction: column; height: 100%; color: inherit; background: #fff; border: 1px solid var(--vm-line); border-radius: var(--radius-lg); overflow: hidden; transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.person:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.person__photo { aspect-ratio: 4 / 5; background: var(--vm-mist); display: grid; place-items: center; }
+.person__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.person__name { padding: var(--sp-4) var(--sp-4) 0; font-family: var(--font-display); font-size: var(--fs-md); color: var(--vm-ink); line-height: var(--lh-title); }
+.person__role { padding: var(--sp-1) var(--sp-4) var(--sp-4); font-size: var(--fs-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--vm-teal); }
+.partner h3 a { color: inherit; }
+.partner h3 a:hover { color: var(--vm-teal); }
+.partner .link-arrow { margin-top: var(--sp-4); }
+
+/* ---------- Etiquetas de práctica ---------- */
+.tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: var(--sp-4); }
+.tags a { display: inline-block; padding: .3rem .75rem; border: 1px solid rgba(0,143,187,.35); border-radius: var(--radius-pill); font-size: var(--fs-xs); color: var(--vm-teal); background: rgba(0,143,187,.06); transition: background var(--dur), color var(--dur); }
+.tags a:hover { background: var(--vm-teal); color: #fff; }
+
+/* ---------- Página de perfil ---------- */
+.p-hero--perfil { padding-block: var(--sp-6) var(--sp-8); }
+.profile { display: grid; gap: var(--sp-7); align-items: start; }
+@media (min-width: 860px) { .profile { grid-template-columns: minmax(260px, 380px) 1fr; gap: var(--sp-8); } }
+.profile__photo { aspect-ratio: 4 / 5; border-radius: var(--radius-lg); overflow: hidden; background: var(--vm-mist); display: grid; place-items: center; box-shadow: var(--shadow-md); }
+@media (min-width: 860px) { .profile__photo { position: sticky; top: 7rem; } }
+.profile__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.profile__name { font-size: var(--fs-2xl); font-weight: 300; text-transform: uppercase; }
+.profile__contact { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-5); margin-top: var(--sp-5); }
+.profile__contact .link-arrow { margin-top: 0; }
+.profile__block { margin-top: var(--sp-7); }
+.profile__block h2 { font-size: var(--fs-lg); font-weight: 400; text-transform: uppercase; letter-spacing: .03em; padding-bottom: var(--sp-3); border-bottom: 1px solid var(--vm-line); }
+.profile__block p, .profile__block ul { margin-top: var(--sp-4); font-weight: 300; }
+.profile__block ul { display: grid; gap: var(--sp-2); padding-left: 1.1rem; list-style: disc; }
+.profile__block li::marker { color: var(--vm-teal); }
+.profile__msg { font-weight: 300; }
+
+/* ---------- Demandas de nulidad ---------- */
+.cases { display: grid; gap: var(--sp-3); }
+.case { background: #fff; border: 1px solid var(--vm-line); border-left: 3px solid var(--vm-teal); border-radius: var(--radius); }
+.case summary { display: flex; align-items: center; gap: var(--sp-4); padding: var(--sp-4) var(--sp-5); cursor: pointer; list-style: none; }
+.case summary::-webkit-details-marker { display: none; }
+.case summary span { flex: 1; }
+.case summary b { display: block; font-family: var(--font-display); font-weight: 400; font-size: var(--fs-md); color: var(--vm-ink); text-transform: uppercase; letter-spacing: .02em; }
+.case summary small { display: block; margin-top: .2rem; font-size: var(--fs-sm); color: var(--vm-muted); }
+.case .chev { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--vm-teal); stroke-width: 2; transition: transform var(--dur); }
+.case[open] .chev { transform: rotate(180deg); }
+.case__body { padding: 0 var(--sp-5) var(--sp-5); font-weight: 300; }
+.case__body p + p { margin-top: var(--sp-3); }
+.case__body h4 { margin-top: var(--sp-5); font-size: var(--fs-sm); letter-spacing: .14em; text-transform: uppercase; color: var(--vm-teal); }
+.case__body ul { margin-top: var(--sp-3); display: grid; gap: var(--sp-2); padding-left: 1.1rem; list-style: disc; }
+
+/* ---------- Contacto en páginas de área ---------- */
+.contact-strip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-5); margin-top: var(--sp-6); }
+.contact-strip .link-arrow { margin-top: 0; }
+
+/* ---------- Filtro por año ---------- */
+.filters__year { display: flex; align-items: center; gap: var(--sp-3); font-size: var(--fs-sm); }
+.filters__year select { padding: .6rem 2rem .6rem .9rem; border: 1px solid var(--vm-line); border-radius: var(--radius-pill); background: #fff; font-size: var(--fs-sm); }
+
+/* ---------- Clientes y afiliaciones ---------- */
+.logos { padding-inline: var(--gutter); }
+.logos__track { justify-content: flex-start; gap: var(--sp-6) var(--sp-7); }
+.logos__track img { max-height: 64px; max-width: 170px; object-fit: contain; }
+
+/* ---------- Pie: enlaces legales ---------- */
+.site-footer__legal { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); }
+.site-footer__legal a { color: rgba(255,255,255,.6); text-decoration: underline; }
+.site-footer__legal a:hover { color: #fff; }

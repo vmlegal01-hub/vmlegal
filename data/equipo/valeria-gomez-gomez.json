@@ -2,7 +2,7 @@
   "nombre": "Valeria Gómez Gómez",
   "socio": false,
   "cargo": "Abogada",
-  "foto": "",
+  "foto": "/uploads/equipo/valeria-gomez-gomez.jpg",
   "pregrado": "Derecho, Universidad EAFIT",
   "posgrado": "Máster en Derecho Internacional de la Empresa, OBS Business School · Especialización en Gestión Tributaria Internacional, Universidad EAFIT",
   "perfil": "Abogada de la Universidad EAFIT. Hizo su énfasis en Derecho Financiero y Bursátil, y Derecho Internacional. Hace parte de la firma desde el año 2024.",
@@ -14,5 +14,23 @@
     "pregrado": "Law, Universidad EAFIT",
     "posgrado": "Master in International Business Law, OBS Business School · Specialization in International Tax Management, Universidad EAFIT",
     "perfil": "Lawyer from Universidad EAFIT, with an emphasis in Financial and Securities Law and International Law. She joined the firm in 2024."
-  }
+  },
+  "equipos": [
+    "corporativo",
+    "litigio"
+  ],
+  "practicas": [
+    "tributario",
+    "corporativo",
+    "comercial",
+    "litigio"
+  ],
+  "idiomas": [],
+  "publicaciones": [],
+  "membresias": [],
+  "reconocimientos": [],
+  "docencia": [],
+  "experiencia": "",
+  "linkedin": "",
+  "foto_perfil": "/uploads/equipo/valeria-gomez-gomez-alt.jpg"
 }

@@ -1,0 +1,10 @@
+{
+  "titulo": "Deducción de intereses por créditos otorgados a residentes en Colombia",
+  "subtitulo": "Nulidad por falsa motivación al fundar doctrina sobre créditos vinculados económicamente en jurisprudencia no aplicable",
+  "resumen": "Se demandó el Oficio 1397 de 2020 de la DIAN, en el cual la entidad resolvió una consulta sobre la caracterización de los «créditos vinculados económicamente al país» (artículo 24, numeral 4, del Estatuto Tributario) cuando un acreedor residente en Colombia percibe intereses de un deudor no vinculado en el exterior. La DIAN sustentó su respuesta transcribiendo una sentencia de 2011 del Consejo de Estado. La demandante demostró que dicha sentencia estudiaba un caso bajo supuestos fácticos y normativos completamente distintos (operaciones de endeudamiento externo y régimen cambiario entre matriz y sucursal). El Consejo de Estado declaró la nulidad del oficio por falsa motivación, al considerar que la DIAN incurrió en un error de derecho al fundamentar su interpretación oficial en un precedente impertinente que no resolvía la consulta planteada.",
+  "impacto": [
+    "Protección contra la indebida extensión de la fuente nacional: Evita que la Administración califique de manera arbitraria o generalizada ingresos como de fuente nacional mediante la desaplicación de las reglas sobre residencia y localización del crédito o deudor"
+  ],
+  "area": "tributario",
+  "orden": 40
+}

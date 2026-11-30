@@ -58,13 +58,13 @@
   --sp-1: 0.25rem;  --sp-2: 0.5rem;   --sp-3: 0.75rem;  --sp-4: 1rem;
   --sp-5: 1.5rem;   --sp-6: 2rem;     --sp-7: 2.75rem;  --sp-8: 3.5rem;
   --sp-9: 5rem;     --sp-10: 7rem;
-  --section-y: clamp(3.5rem, 2rem + 7vw, 7rem);
-  --gutter:    clamp(1.15rem, 5vw, 7rem);   /* margen proporcional: el sitio usa toda la pantalla */
+  --section-y: clamp(2.5rem, 1.6rem + 3.5vw, 4.5rem);
+  --gutter:    clamp(1rem, 3vw, 3rem);   /* márgenes cortos: el contenido usa casi todo el ancho */
   --maxw: none;
 
   /* --- Interlineado: dos valores para todo el sitio --- */
   --lh-title: 1.15;
-  --lh-body:  1.7;
+  --lh-body:  1.6;
 
   /* --- Forma y profundidad --- */
   --radius-sm: 8px;

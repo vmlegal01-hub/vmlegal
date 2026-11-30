@@ -26,8 +26,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500&family=Open+Sans:wght@300;400;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/brand.css?v=20261104">
-<link rel="stylesheet" href="assets/css/sitio.css?v=20261104">
+<link rel="stylesheet" href="assets/css/brand.css?v=20261130">
+<link rel="stylesheet" href="assets/css/sitio.css?v=20261130">
 
 <script type="application/ld+json">
 [
@@ -61,15 +61,16 @@
   <div class="wrap site-header__inner">
 
     <a class="logo" href="index.html" aria-label="VM Legal — inicio">
-      <img alt="VM Legal · Villegas Melo Legal" width="400" height="329" src="assets/img/logo-blanco.png">
+      <img alt="VM Legal · Villegas Melo Legal" width="400" height="328" src="assets/img/logo-claro.svg">
     </a>
 
     <nav class="nav" id="nav" aria-label="Navegación principal">
       <ul class="nav__list">
         <li><a href="index.html" class="nav__link">Inicio</a></li>
-                <li class="nav__item"><a href="valor-agregado.html" class="nav__link">Sobre nosotros</a><ul class="nav__sub"><li><a href="valor-agregado.html#diferencia">Qué nos diferencia</a></li><li><a href="valor-agregado.html#valor">Nuestro valor agregado</a></li><li><a href="valor-agregado.html#valores">Nuestros valores</a></li><li><a href="valor-agregado.html#dealsSection">Experiencia destacada</a></li><li><a href="valor-agregado.html#areas">Áreas de práctica</a></li></ul></li>
-        <li class="nav__item"><a href="equipo.html" class="nav__link">Equipo</a><ul class="nav__sub"><li><a href="equipo.html#socias">Socias fundadoras</a></li><li><a href="equipo.html#litigio">Procedimiento y litigio</a></li><li><a href="equipo.html#cambiario">Derecho cambiario</a></li><li><a href="equipo.html#fusiones">Fusiones y adquisiciones</a></li><li><a href="equipo.html#consultoria">Consultoría</a></li><li><a href="equipo.html#estudiantes">Estudiantes</a></li></ul></li>
-        <li><a href="novedades.html" class="nav__link">Novedades</a></li>
+        <li class="nav__item"><a href="valor-agregado.html" class="nav__link">Sobre VM Legal</a><ul class="nav__sub"><li><a href="valor-agregado.html#diferencia">Qué nos diferencia</a></li><li><a href="valor-agregado.html#valor">Nuestro valor agregado</a></li><li><a href="valor-agregado.html#valores">Nuestros valores</a></li><li><a href="valor-agregado.html#dealsSection">Experiencia destacada</a></li><li><a href="valor-agregado.html#casos">Demandas de nulidad</a></li><li><a href="valor-agregado.html#clientes">Clientes y testimonios</a></li><li><a href="valor-agregado.html#csrSection">Responsabilidad social</a></li></ul></li>
+        <li class="nav__item"><a href="derecho-tributario.html" class="nav__link">Áreas de práctica</a><ul class="nav__sub"><li><a href="derecho-tributario.html">Derecho tributario</a></li><li><a href="derecho-corporativo.html">Corporativo y societario</a></li><li><a href="derecho-comercial.html">Derecho comercial</a></li><li><a href="derecho-cambiario.html">Derecho cambiario</a></li><li><a href="fusiones-y-adquisiciones.html">Fusiones y adquisiciones</a></li></ul></li>
+        <li class="nav__item"><a href="equipo.html" class="nav__link">Equipo</a><ul class="nav__sub"><li><a href="equipo.html#socias">Socias fundadoras</a></li><li><a href="equipo.html#consultoria">Consultoría tributaria</a></li><li><a href="equipo.html#litigio">Litigio</a></li><li><a href="equipo.html#corporativo">Corporativo y societario</a></li><li><a href="equipo.html#cambiario">Derecho cambiario</a></li><li><a href="equipo.html#administrativo">Área administrativa</a></li></ul></li>
+        <li class="nav__item"><a href="novedades.html" class="nav__link">Publicaciones</a><ul class="nav__sub"><li><a href="novedades.html#circulares">Circulares</a></li></ul></li>
         <li><a href="contacto.html" class="nav__link">Contacto</a></li>
       </ul>
       <div class="nav__foot">
@@ -99,7 +100,7 @@
 
 <main id="contenido">
 
-<section class="p-hero">
+<section class="p-hero p-hero--foto" style="--foto:url(/assets/img/equipo/equipo-completo.jpg)">
   <div class="wrap p-hero__inner">
     <nav class="crumbs" aria-label="Ruta de navegación"><ol><li><a href="index.html">Inicio</a></li><li aria-current="page">Equipo</li></ol></nav>
     <p class="eyebrow">Equipo</p>
@@ -121,29 +122,34 @@
 <section class="section section--mist" id="teamSection">
   <div class="wrap">
     <div class="reveal sec-head">
-      <p class="eyebrow">Abogados y consultores</p>
-      <h2 class="section-title">Nuestros abogados</h2>
+      <p class="eyebrow">Por área</p>
+      <h2 class="section-title">Nuestros equipos</h2>
       <p class="section-lead">Formados en las mejores universidades del país y del exterior, organizados por área de trabajo.</p>
     </div>
+    <div class="team-area" id="consultoria" hidden>
+      <figure class="team-area__photo"><img src="assets/img/equipo/grupo-consultoria.jpg" alt="Equipo de consultoría tributaria de VM Legal" width="1800" height="1201" loading="lazy"></figure>
+      <h3 class="team-area__title">Consultoría tributaria</h3>
+      <ul class="people" id="team-consultoria"></ul>
+    </div>
     <div class="team-area" id="litigio" hidden>
-      <h3 class="team-area__title">Procedimiento y litigio</h3>
-      <ul class="partners" id="team-litigio"></ul>
+      <figure class="team-area__photo"><img src="assets/img/equipo/grupo-litigio.jpg" alt="Equipo de litigio de VM Legal" width="1800" height="1201" loading="lazy"></figure>
+      <h3 class="team-area__title">Litigio</h3>
+      <ul class="people" id="team-litigio"></ul>
+    </div>
+    <div class="team-area" id="corporativo" hidden>
+      <figure class="team-area__photo"><img src="assets/img/equipo/grupo-corporativa.jpg" alt="Equipo de corporativo y societario de VM Legal" width="1800" height="1201" loading="lazy"></figure>
+      <h3 class="team-area__title">Corporativo y societario</h3>
+      <ul class="people" id="team-corporativo"></ul>
     </div>
     <div class="team-area" id="cambiario" hidden>
+      <figure class="team-area__photo"><img src="assets/img/equipo/grupo-cambiaria.jpg" alt="Equipo de derecho cambiario de VM Legal" width="1800" height="1201" loading="lazy"></figure>
       <h3 class="team-area__title">Derecho cambiario</h3>
-      <ul class="partners" id="team-cambiario"></ul>
+      <ul class="people" id="team-cambiario"></ul>
     </div>
-    <div class="team-area" id="fusiones" hidden>
-      <h3 class="team-area__title">Fusiones y adquisiciones</h3>
-      <ul class="partners" id="team-fusiones"></ul>
-    </div>
-    <div class="team-area" id="consultoria" hidden>
-      <h3 class="team-area__title">Consultoría</h3>
-      <ul class="partners" id="team-consultoria"></ul>
-    </div>
-    <div class="team-area" id="estudiantes" hidden>
-      <h3 class="team-area__title">Estudiantes</h3>
-      <ul class="partners" id="team-estudiantes"></ul>
+    <div class="team-area" id="administrativo" hidden>
+      <figure class="team-area__photo"><img src="assets/img/equipo/grupo-administrativa.jpg" alt="Equipo de área administrativa de VM Legal" width="1800" height="1201" loading="lazy"></figure>
+      <h3 class="team-area__title">Área administrativa</h3>
+      <ul class="people" id="team-administrativo"></ul>
     </div>
   </div>
 </section>
@@ -163,16 +169,16 @@
 <footer class="site-footer">
   <div class="wrap site-footer__top">
     <div class="site-footer__brand">
-      <img alt="VM Legal" width="400" height="329" src="assets/img/logo-blanco.png" loading="lazy">
+      <img alt="VM Legal" width="400" height="328" src="assets/img/logo-claro.svg" loading="lazy">
       <p>Firma de abogados en Medellín, Colombia, fundada en 2012. Bufete especializado en derecho tributario, comercial, corporativo y cambiario, y fusiones y adquisiciones.</p>
     </div>
 
     <nav class="site-footer__nav" aria-label="Navegación del pie">
       <h2>Firma</h2>
       <ul>
-        <li><a href="valor-agregado.html">Sobre nosotros</a></li>
+        <li><a href="valor-agregado.html">Sobre VM Legal</a></li>
         <li><a href="equipo.html">Equipo</a></li>
-        <li><a href="novedades.html">Novedades</a></li>
+        <li><a href="novedades.html">Publicaciones</a></li>
         <li><a href="trabaje-con-nosotros.html">Trabaje con nosotros</a></li>
         <li><a href="contacto.html">Contacto</a></li>
       </ul>
@@ -208,12 +214,12 @@
   <div class="wrap site-footer__bottom">
     <p>© 2026 VM Legal S.A.S. Todos los derechos reservados.</p>
     <p><a href="admin/">Ingreso al panel</a></p>
-    <p><a href="politica-de-datos.html">Política de Tratamiento de Datos</a></p>
+    <ul class="site-footer__legal"><li><a href="politica-de-datos.html">Política de datos</a></li><li><a href="politica-de-privacidad.html">Política de privacidad</a></li><li><a href="politica-de-cookies.html">Política de cookies</a></li><li><a href="terminos-de-uso.html">Términos de uso</a></li></ul>
   </div>
 </footer>
 
-<script src="assets/js/i18n.js?v=20261104" defer></script>
-<script src="assets/js/datos.js?v=20261104" defer></script>
-<script src="assets/js/sitio.js?v=20261104" defer></script>
+<script src="assets/js/i18n.js?v=20261130" defer></script>
+<script src="assets/js/datos.js?v=20261130" defer></script>
+<script src="assets/js/sitio.js?v=20261130" defer></script>
 </body>
 </html>

@@ -1,0 +1,26 @@
+{
+  "nombre": "Diana Orozco",
+  "socio": false,
+  "cargo": "Área administrativa",
+  "area": "",
+  "foto": "/uploads/equipo/diana-orozco.jpg",
+  "pregrado": "",
+  "posgrado": "",
+  "perfil": "",
+  "orden": 90,
+  "equipos": [
+    "administrativo"
+  ],
+  "practicas": [],
+  "idiomas": [],
+  "publicaciones": [],
+  "membresias": [],
+  "reconocimientos": [],
+  "docencia": [],
+  "experiencia": "",
+  "linkedin": "",
+  "en": {
+    "cargo": "Administration"
+  },
+  "foto_perfil": "/uploads/equipo/diana-orozco-alt.jpg"
+}

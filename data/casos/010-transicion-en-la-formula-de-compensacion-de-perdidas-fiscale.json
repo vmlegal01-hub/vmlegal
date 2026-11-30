@@ -1,0 +1,11 @@
+{
+  "titulo": "Transición en la fórmula de compensación de pérdidas fiscales",
+  "subtitulo": "",
+  "resumen": "La demandante solicitó la nulidad de los Oficios 1017 de 2018 y 756 de 2019, emitidos por la DIAN, en los cuales la autoridad doctrinal sostuvo que la fórmula prevista en el numeral 5 del artículo 290 del Estatuto Tributario —adicionado por la Ley 1819 de 2016— debía aplicarse de manera indiscriminada a todas las pérdidas fiscales acumuladas generadas antes del año 2017.\nLa demandante argumentó que dicha fórmula fue establecida exclusivamente para ponderar la coexistencia del impuesto sobre la renta y el CREE entre los años 2013 y 2016. En consecuencia, pretender recortar o recalcular mediante esta fórmula las pérdidas consolidadas en el año 2012 y anteriores, cuando aún no existía el CREE, vulneraba los principios de irretroactividad tributaria, confianza legítima y seguridad jurídica.\nEl Consejo de Estado acogió los argumentos de la demandante y declaró la nulidad de los conceptos de la DIAN, al concluir que las pérdidas fiscales generadas en 2012 y años anteriores no están sujetas a la fórmula de transición y, por tanto, pueden compensarse en su totalidad.",
+  "impacto": [
+    "Protección de derechos consolidados: Garantiza que las empresas con pérdidas fiscales originadas en 2012 o años anteriores mantengan el derecho a compensarlas en su totalidad contra sus rentas líquidas, sin la reducción derivada de la aplicación de la fórmula de transición.",
+    "Límite a la doctrina administrativa: Reafirma que la DIAN no puede desbordar la intención del legislador ni aplicar retroactivamente un régimen de transición a períodos en los que los tributos unificados no coexistían."
+  ],
+  "area": "tributario",
+  "orden": 10
+}

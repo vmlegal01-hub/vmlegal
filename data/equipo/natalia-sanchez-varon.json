@@ -14,5 +14,20 @@
     "pregrado": "Law, Universidad EAFIT",
     "posgrado": "Specialization in Business Law (in progress), Universidad Externado de Colombia",
     "perfil": "Lawyer from Universidad EAFIT, with an emphasis in Financial and Securities Law. Her practice focuses on corporate and tax advice. She joined the firm in 2023."
-  }
+  },
+  "equipos": [
+    "corporativo"
+  ],
+  "practicas": [
+    "corporativo",
+    "comercial",
+    "fusiones"
+  ],
+  "idiomas": [],
+  "publicaciones": [],
+  "membresias": [],
+  "reconocimientos": [],
+  "docencia": [],
+  "experiencia": "",
+  "linkedin": ""
 }

@@ -21,6 +21,8 @@ for folder in sorted(d for d in glob.glob(os.path.join(DATA, '*')) if os.path.is
             print('::warning file=%s::Se omite: %s' % (os.path.relpath(f, ROOT), e))
             continue
         if isinstance(item, dict):
+            # El nombre del archivo sirve de identificador (p. ej. perfil.html?p=<slug>).
+            item.setdefault('slug', os.path.splitext(os.path.basename(f))[0])
             items.append(item)
     name = os.path.basename(folder)
     with open(os.path.join(DATA, name + '.json'), 'w', encoding='utf-8') as fh:

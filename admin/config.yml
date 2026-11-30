@@ -64,8 +64,8 @@ collections:
       - { name: activo, label: Mostrar, widget: boolean, default: true }
 
   - name: documentos
-    label: Novedades (circulares)
-    label_singular: Novedad
+    label: Publicaciones (circulares)
+    label_singular: Circular
     folder: data/documentos
     format: json
     extension: json
@@ -118,6 +118,38 @@ collections:
       - { name: pregrado, label: Pregrado, widget: string, required: false }
       - { name: posgrado, label: Posgrado, widget: string, required: false }
       - { name: perfil, label: Perfil (texto largo), widget: text, required: false }
+      - { name: foto_perfil, label: Foto para su página de perfil, widget: image, required: false, hint: 'Opcional: otra foto (otro fondo) para la página individual.' }
+      - name: equipos
+        label: Equipos internos (menú Equipo)
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - { label: Consultoría tributaria, value: consultoria }
+          - { label: Litigio, value: litigio }
+          - { label: Corporativo y societario, value: corporativo }
+          - { label: Derecho cambiario, value: cambiario }
+          - { label: Área administrativa, value: administrativo }
+      - name: practicas
+        label: Áreas de práctica (etiquetas del perfil)
+        widget: select
+        multiple: true
+        required: false
+        hint: 'La persona aparece en la página de cada área marcada.'
+        options:
+          - { label: Derecho tributario, value: tributario }
+          - { label: Corporativo y societario, value: corporativo }
+          - { label: Derecho comercial, value: comercial }
+          - { label: Derecho cambiario, value: cambiario }
+          - { label: Fusiones y adquisiciones, value: fusiones }
+          - { label: Litigio, value: litigio }
+      - { name: linkedin, label: Enlace de LinkedIn, widget: string, required: false }
+      - { name: idiomas, label: Idiomas, widget: list, required: false }
+      - { name: experiencia, label: Experiencia profesional, widget: text, required: false }
+      - { name: docencia, label: Experiencia docente, widget: list, required: false }
+      - { name: publicaciones, label: Publicaciones, widget: list, required: false }
+      - { name: membresias, label: Membresías, widget: list, required: false }
+      - { name: reconocimientos, label: Reconocimientos y rankings, widget: list, required: false }
       - name: en
         label: En inglés (opcional)
         widget: object
@@ -152,6 +184,24 @@ collections:
           - { label: Demanda promovida, value: litigio }
       - { name: descripcion, label: Descripción, widget: string, hint: 'Ej.: Venta de Cedimed a Quirónsalud' }
       - { name: anio, label: Año, widget: string, required: false }
+      - { name: orden, label: Orden, widget: number, value_type: int, default: 100 }
+
+  - name: casos
+    label: Demandas de nulidad (casos relevantes)
+    label_singular: Caso
+    folder: data/casos
+    format: json
+    extension: json
+    create: true
+    delete: true
+    identifier_field: titulo
+    slug: '{{fields.orden}}-{{slug}}'
+    fields:
+      - { name: titulo, label: Tema, widget: string }
+      - { name: subtitulo, label: Subtítulo, widget: string, required: false }
+      - { name: resumen, label: Resumen de la controversia, widget: text }
+      - { name: impacto, label: Importancia e impacto, widget: list, required: false }
+      - { name: area, label: Área, widget: select, default: tributario, options: [{ label: Tributario, value: tributario }, { label: Corporativo, value: corporativo }, { label: Comercial, value: comercial }, { label: Cambiario, value: cambiario }, { label: Fusiones y adquisiciones, value: fusiones }] }
       - { name: orden, label: Orden, widget: number, value_type: int, default: 100 }
 
   - name: clientes
@@ -222,7 +272,7 @@ collections:
       - { name: foto, label: Foto, widget: image, required: false }
 
   - name: reconocimientos
-    label: Reconocimientos y afiliaciones (pie de página)
+    label: Afiliaciones y reconocimientos
     label_singular: Reconocimiento o afiliación
     folder: data/reconocimientos
     format: json

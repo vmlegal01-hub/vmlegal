@@ -1,7 +1,7 @@
 {
   "nombre": "Natalia Recio Gómez",
   "cargo": "Abogada",
-  "foto": "",
+  "foto": "/uploads/equipo/natalia-recio-gomez.jpg",
   "pregrado": "Derecho, Universidad EAFIT",
   "posgrado": "Especialización en Derecho de la Empresa, Universidad de los Andes",
   "perfil": "Abogada de la Universidad EAFIT, especialista en Derecho de la Empresa de la Universidad de los Andes. Cuenta con más de ocho años de experiencia en Derecho Empresarial, con énfasis en Derecho Tributario, Aduanero y Cambiario. Hace parte de la firma desde 2025.",
@@ -14,5 +14,21 @@
     "pregrado": "Law, Universidad EAFIT",
     "posgrado": "Specialization in Business Law, Universidad de los Andes",
     "perfil": "Lawyer from Universidad EAFIT with a specialization in Business Law from Universidad de los Andes. She has more than eight years of experience in business law, with an emphasis on tax, customs and foreign exchange law. She joined the firm in 2025."
-  }
+  },
+  "equipos": [
+    "cambiario",
+    "consultoria"
+  ],
+  "practicas": [
+    "tributario",
+    "cambiario"
+  ],
+  "idiomas": [],
+  "publicaciones": [],
+  "membresias": [],
+  "reconocimientos": [],
+  "docencia": [],
+  "experiencia": "",
+  "linkedin": "",
+  "foto_perfil": "/uploads/equipo/natalia-recio-gomez-alt.jpg"
 }

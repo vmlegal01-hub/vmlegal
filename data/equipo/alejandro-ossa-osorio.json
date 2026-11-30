@@ -2,7 +2,7 @@
   "nombre": "Alejandro Ossa Osorio",
   "socio": false,
   "cargo": "Abogado",
-  "foto": "",
+  "foto": "/uploads/equipo/alejandro-ossa-osorio.jpg",
   "pregrado": "Derecho, Universidad EAFIT",
   "posgrado": "",
   "perfil": "",
@@ -14,5 +14,21 @@
     "pregrado": "Law, Universidad EAFIT",
     "posgrado": "",
     "perfil": ""
-  }
+  },
+  "equipos": [
+    "litigio",
+    "consultoria"
+  ],
+  "practicas": [
+    "tributario",
+    "litigio"
+  ],
+  "idiomas": [],
+  "publicaciones": [],
+  "membresias": [],
+  "reconocimientos": [],
+  "docencia": [],
+  "experiencia": "",
+  "linkedin": "",
+  "foto_perfil": "/uploads/equipo/alejandro-ossa-osorio-alt.jpg"
 }

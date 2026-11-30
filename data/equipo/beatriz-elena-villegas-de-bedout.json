@@ -14,5 +14,23 @@
     "pregrado": "Law, Universidad Pontificia Bolivariana",
     "posgrado": "Specialization in Tax Law, Universidad Pontificia Bolivariana · Master in Tax Advisory and Tax Management, Universitat Politècnica de Catalunya (Spain)",
     "perfil": "Lawyer from Universidad Pontificia Bolivariana, with a graduate degree in Tax Law from the same university and a Master in Tax Advisory and Tax Management from Universitat Politècnica de Catalunya, Spain. She has worked at firms including Contabler S.A. and González de Guevara & Abogados. Her practice focuses on tax, corporate and foreign exchange advice, and on structuring and carrying out the purchase and sale of businesses."
-  }
+  },
+  "equipos": [
+    "corporativo",
+    "cambiario",
+    "consultoria"
+  ],
+  "practicas": [
+    "tributario",
+    "corporativo",
+    "cambiario",
+    "fusiones"
+  ],
+  "idiomas": [],
+  "publicaciones": [],
+  "membresias": [],
+  "reconocimientos": [],
+  "docencia": [],
+  "experiencia": "",
+  "linkedin": ""
 }

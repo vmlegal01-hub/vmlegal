@@ -1,0 +1,11 @@
+{
+  "titulo": "Certificación para efectos de subcapitalización",
+  "subtitulo": "Invalidez del límite temporal fijado por reglamento para la expedición de la certificación de subcapitalización (artículo 118-1 E.T.)",
+  "resumen": "VM Legal SAS demandó parcialmente el artículo 1.2.1.18.64 del DUR 1625 de 2016 (sustituido por el Decreto 761 de 2020), específicamente la exigencia según la cual el deudor debía contar con la certificación de acreedor no vinculado con anterioridad al vencimiento del plazo para presentar la declaración de renta del año respectivo, para poder deducir la totalidad de los intereses pagados por deudas (subcapitalización). La demandante sostuvo que la ley (artículo 118-1, parágrafo 1, del E.T.) exige estar en capacidad de demostrar dicha condición ante la DIAN, pero nunca fijó un término de caducidad formal ni prohibió obtener el certificado con posterioridad. El Consejo de Estado declaró la nulidad de la limitación temporal, al precisar que el Ejecutivo excedió la potestad reglamentaria e infringió el principio de necesidad al imponer un requisito procedimental restrictivo que condicionaba injustificadamente la sustancia de la deducción",
+  "impacto": [
+    "Defensa de la deducibilidad de costos financieros: Salvaguarda la deducción por intereses abonados a terceros no vinculados, evitando que la DIAN rechace el costo de manera automática en procesos de auditoría por el solo hecho de que la certificación bancaria o crediticia tenga una fecha posterior al vencimiento de la declaración.",
+    "Flexibilidad probatoria: Garantiza que la certificación conserve su valor probatorio —conducencia, pertinencia y utilidad— ante la DIAN, siempre que esté disponible en el momento en que la autoridad fiscal la solicite efectivamente."
+  ],
+  "area": "tributario",
+  "orden": 50
+}

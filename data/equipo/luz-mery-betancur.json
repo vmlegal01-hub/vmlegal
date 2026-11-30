@@ -1,0 +1,26 @@
+{
+  "nombre": "Luz Mery Betancur",
+  "socio": false,
+  "cargo": "Área administrativa",
+  "area": "",
+  "foto": "/uploads/equipo/luz-mery-betancur.jpg",
+  "pregrado": "",
+  "posgrado": "",
+  "perfil": "",
+  "orden": 95,
+  "equipos": [
+    "administrativo"
+  ],
+  "practicas": [],
+  "idiomas": [],
+  "publicaciones": [],
+  "membresias": [],
+  "reconocimientos": [],
+  "docencia": [],
+  "experiencia": "",
+  "linkedin": "",
+  "en": {
+    "cargo": "Administration"
+  },
+  "foto_perfil": "/uploads/equipo/luz-mery-betancur-alt.jpg"
+}

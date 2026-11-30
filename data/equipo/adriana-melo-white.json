@@ -14,5 +14,23 @@
     "pregrado": "Law, Universidad Pontificia Bolivariana",
     "posgrado": "Specialization in Tax Law, Universidad Pontificia Bolivariana · Master in Business Tax Law, Université Panthéon-Sorbonne (France)",
     "perfil": "Lawyer from Universidad Pontificia Bolivariana, with a graduate degree in Tax Law from the same university and a Master in Business Tax Law from Université Panthéon-Sorbonne, France. She has worked at firms including Ignacio Sanín Bernal & Cía. S.A. Abogados and González de Guevara & Abogados. Her practice focuses on tax, corporate and foreign exchange advice, and on structuring and carrying out the purchase and sale of businesses."
-  }
+  },
+  "equipos": [
+    "corporativo",
+    "cambiario",
+    "consultoria"
+  ],
+  "practicas": [
+    "tributario",
+    "corporativo",
+    "cambiario",
+    "fusiones"
+  ],
+  "idiomas": [],
+  "publicaciones": [],
+  "membresias": [],
+  "reconocimientos": [],
+  "docencia": [],
+  "experiencia": "",
+  "linkedin": ""
 }

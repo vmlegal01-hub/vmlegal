@@ -6,6 +6,7 @@
 (function () {
   'use strict';
 
+  var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   var OUT  = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
   var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
   var AREAS = { tributario: 'Tributario', societario: 'Societario', comercial: 'Comercial', cambiario: 'Cambiario', aduanero: 'Aduanero' };
@@ -76,45 +77,111 @@
     return li ? '<ul class="member__edu">' + li + '</ul>' : '';
   }
 
+  // Prácticas del panel: enlazan a la página de cada área (litigio va al equipo).
+  var PRACTICAS = {
+    tributario: ['Derecho tributario', 'derecho-tributario.html'],
+    corporativo: ['Corporativo y societario', 'derecho-corporativo.html'],
+    comercial: ['Derecho comercial', 'derecho-comercial.html'],
+    cambiario: ['Derecho cambiario', 'derecho-cambiario.html'],
+    fusiones: ['Fusiones y adquisiciones', 'fusiones-y-adquisiciones.html'],
+    litigio: ['Litigio', 'equipo.html#litigio']
+  };
+  var EQUIPOS = ['consultoria', 'litigio', 'corporativo', 'cambiario', 'administrativo'];
+
+  function perfilUrl(m) { return 'perfil.html?p=' + encodeURIComponent(m.slug || ''); }
+  function tags(m) {
+    var t = (m.practicas || []).filter(function (k) { return PRACTICAS[k]; });
+    return t.length ? '<ul class="tags">' + t.map(function (k) {
+      return '<li><a href="' + PRACTICAS[k][1] + '">' + T(PRACTICAS[k][0]) + '</a></li>';
+    }).join('') + '</ul>' : '';
+  }
+  function photo(m, url, w, h) {
+    return url ? '<img src="' + esc(src(url)) + '" alt="' + T('Retrato de') + ' ' + esc(m.nombre) + '" width="' + w + '" height="' + h + '" loading="lazy">'
+               : '<span class="partner__initials" aria-hidden="true">' + esc(initials(m.nombre)) + '</span>';
+  }
+
   function personCard(m, compact) {
-    var photo = m.foto
-      ? '<img src="' + esc(src(m.foto)) + '" alt="' + T('Retrato de') + ' ' + esc(m.nombre) + '" width="560" height="700" loading="lazy">'
-      : '<span class="partner__initials" aria-hidden="true">' + esc(initials(m.nombre)) + '</span>';
-    return '<li class="partner"><figure class="partner__photo">' + photo + '</figure>' +
-      '<div class="partner__body"><h3>' + esc(m.nombre) + '</h3>' +
+    return '<li class="partner"><figure class="partner__photo">' + photo(m, m.foto, 560, 700) + '</figure>' +
+      '<div class="partner__body"><h3><a href="' + perfilUrl(m) + '">' + esc(m.nombre) + '</a></h3>' +
       (L(m, 'cargo') ? '<p class="member__role">' + esc(L(m, 'cargo')) + '</p>' : '') +
-      (L(m, 'area') ? '<p class="partner__area">' + esc(L(m, 'area')) + '</p>' : '') +
       (compact ? (L(m, 'posgrado') ? '<p class="partner__sum">' + esc(L(m, 'posgrado')) + '</p>' : '')
-               : edu(m) + (L(m, 'perfil') ? '<p class="partner__bio">' + esc(L(m, 'perfil')) + '</p>' : '')) +
+               : edu(m) + (L(m, 'perfil') ? '<p class="partner__bio">' + esc(L(m, 'perfil')) + '</p>' : '') + tags(m)) +
+      '<a class="link-arrow" href="' + perfilUrl(m) + '">' + T('Ver perfil') + ' ' + ARROW + '</a>' +
       '</div></li>';
   }
 
-  // División por área del menú Equipo. Se decide con el texto de "Área de trabajo"
-  // y "Cargo" del panel; cada persona va al primer grupo que coincida.
-  var GRUPOS = [['litigio', /litigio/i], ['cambiario', /cambiari/i], ['fusiones', /fusion/i],
-                ['estudiantes', /estudiante|practic/i], ['consultoria', /./]];
-  function grupo(m) {
-    var txt = (m.area || '') + ' ' + (m.cargo || '');
-    return GRUPOS.filter(function (g) { return g[1].test(txt); })[0][0];
+  // Tarjeta corta: foto, nombre y cargo; toda la tarjeta lleva al perfil.
+  function personMini(m) {
+    return '<li><a class="person" href="' + perfilUrl(m) + '"><figure class="person__photo">' + photo(m, m.foto, 480, 600) + '</figure>' +
+      '<span class="person__name">' + esc(m.nombre) + '</span>' +
+      (L(m, 'cargo') ? '<span class="person__role">' + esc(L(m, 'cargo')) + '</span>' : '') + '</a></li>';
+  }
+
+  function list(title, items) {
+    items = (items || []).filter(Boolean);
+    return items.length ? '<div class="profile__block"><h2>' + T(title) + '</h2><ul>' +
+      items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '';
+  }
+
+  function perfil(all) {
+    var box = $('perfil');
+    var slug = new URLSearchParams(location.search).get('p');
+    var m = all.filter(function (x) { return x.slug === slug; })[0];
+    if (!m) { box.innerHTML = '<p class="profile__msg">' + T('No encontramos este perfil.') + ' <a href="equipo.html">' + T('Ver todo el equipo') + '</a></p>'; return; }
+    document.title = m.nombre + ' | VM Legal';
+    $('perfilCrumb').textContent = m.nombre;
+    var estudios = [L(m, 'pregrado'), L(m, 'posgrado')].join(' · ').split(' · ').filter(Boolean);
+    box.innerHTML = '<figure class="profile__photo">' + photo(m, m.foto_perfil || m.foto, 960, 1200) + '</figure>' +
+      '<div class="profile__body">' +
+      '<p class="eyebrow">' + esc(L(m, 'cargo') || T('Equipo')) + '</p><h1 class="profile__name">' + esc(m.nombre) + '</h1>' + tags(m) +
+      '<ul class="profile__contact">' +
+        '<li><a class="btn btn--primary" href="contacto.html">' + T('Agendar una asesoría') + '</a></li>' +
+        '<li><a class="link-arrow" href="mailto:info@vmlegal.com.co">info@vmlegal.com.co</a></li>' +
+        (m.linkedin ? '<li><a class="link-arrow" href="' + esc(m.linkedin) + '" target="_blank" rel="noopener">LinkedIn ' + OUT + '</a></li>' : '') +
+      '</ul>' +
+      (L(m, 'perfil') ? '<div class="profile__block"><h2>' + T('Perfil') + '</h2><p>' + esc(L(m, 'perfil')) + '</p></div>' : '') +
+      (L(m, 'experiencia') ? '<div class="profile__block"><h2>' + T('Experiencia profesional') + '</h2><p>' + esc(L(m, 'experiencia')) + '</p></div>' : '') +
+      list('Educación', estudios) + list('Idiomas', m.idiomas) + list('Experiencia docente', m.docencia) +
+      list('Publicaciones', m.publicaciones) + list('Membresías', m.membresias) + list('Reconocimientos y rankings', m.reconocimientos) +
+      '</div>';
   }
 
   function team() {
-    if (!$('partnersGrid') && !$('partnersTeaser')) return null;
+    if (!$('partnersGrid') && !$('partnersTeaser') && !$('areaTeam') && !$('perfil')) return null;
     return load('equipo').then(function (all) {
       all.sort(byOrder);
       var socios = all.filter(function (m) { return m.socio; });
-      var resto  = all.filter(function (m) { return !m.socio; });
+      var area = $('areaTeam') && $('areaTeam').dataset.practica;
       function render() {
         fill('partnersGrid', socios, function (m) { return personCard(m, false); });
-        GRUPOS.forEach(function (g) {
-          fill('team-' + g[0], resto.filter(function (m) { return grupo(m) === g[0]; }),
-               function (m) { return personCard(m, false); }, g[0]);
+        EQUIPOS.forEach(function (g) {
+          fill('team-' + g, all.filter(function (m) { return (m.equipos || []).indexOf(g) !== -1; }), personMini, g);
         });
         fill('partnersTeaser', socios, function (m) { return personCard(m, true); });
+        if (area) fill('areaTeam', all.filter(function (m) { return (m.practicas || []).indexOf(area) !== -1; }), personMini, 'areaTeamSection');
+        if ($('perfil')) perfil(all);
       }
       render();
       // Al cambiar de idioma se vuelve a pintar con los textos del otro idioma.
       if (window.VMi18n) window.VMi18n.onChange(render);
+    });
+  }
+
+  /* ---------------------------------------------------------- Demandas de nulidad */
+  function casos() {
+    var el = $('casosList');
+    if (!el) return null;
+    return load('casos').then(function (items) {
+      items.sort(byOrder);
+      if (el.dataset.area) items = items.filter(function (c) { return c.area === el.dataset.area; });
+      el.innerHTML = items.map(function (c) {
+        return '<details class="case"><summary><span><b>' + esc(c.titulo) + '</b>' + (c.subtitulo ? '<small>' + esc(c.subtitulo) + '</small>' : '') + '</span>' +
+          '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>' +
+          '<div class="case__body">' + String(c.resumen || '').split(/\n+/).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
+          ((c.impacto || []).length ? '<h4>' + T('Importancia e impacto') + '</h4><ul>' + c.impacto.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>' : '') +
+          '</div></details>';
+      }).join('');
+      $('casos').hidden = !items.length;
     });
   }
 
@@ -123,7 +190,7 @@
     var area = AREAS[c.area] ? c.area : 'tributario';
     // Las palabras clave no se muestran: solo alimentan el buscador.
     var keys = (c.palabras_clave || []).filter(Boolean).join(' ');
-    return '<li class="circular reveal' + (extra || '') + '" data-area="' + area + '" data-k="' + esc(keys) + '">' +
+    return '<li class="circular reveal' + (extra || '') + '" data-area="' + area + '" data-year="' + esc(String(c.fecha).slice(0, 4)) + '" data-k="' + esc(keys) + '">' +
       '<div class="circular__meta"><span class="tag tag--' + area + '">' + AREAS[area] + '</span>' +
       '<time datetime="' + esc(c.fecha) + '">' + fecha(c.fecha) + '</time></div>' +
       '<h3>' + esc(c.titulo) + '</h3>' +
@@ -138,6 +205,10 @@
     return load('documentos').then(function (items) {
       items.sort(function (a, b) { return String(b.fecha).localeCompare(String(a.fecha)); });
       if (list) list.innerHTML = items.map(function (c) { return docCard(c); }).join('');
+      var yearSel = $('year');
+      if (yearSel) yearSel.innerHTML += items.map(function (c) { return String(c.fecha).slice(0, 4); })
+        .filter(function (y, i, a) { return a.indexOf(y) === i; })
+        .map(function (y) { return '<option value="' + esc(y) + '">' + esc(y) + '</option>'; }).join('');
       // Páginas de área: sus 3 circulares más recientes; sin ninguna, la sección no se muestra.
       if (byArea) fill('areaDocs', items.filter(function (c) { return c.area === byArea.dataset.area; }).slice(0, 3),
                        function (c) { return docCard(c); }, 'docsArea');
@@ -228,22 +299,22 @@
   }
 
   function valor() {
-    if (!$('clientsSection')) return null;
+    if (!$('clientsSection') && !$('reviewsList') && !$('csrList')) return null;
     return Promise.all([
-      load('clientes').then(function (items) {
+      $('clientsSection') && load('clientes').then(function (items) {
         items.sort(byOrder);
         $('clientsList').innerHTML = items.map(function (c) {
           return '<li>' + (c.logo ? '<img src="' + esc(src(c.logo)) + '" alt="' + esc(c.nombre) + '" loading="lazy">' : '<span>' + esc(c.nombre) + '</span>') + '</li>';
         }).join('');
         $('clientsSection').hidden = !items.length;
       }),
-      load('resenas').then(function (items) {
+      $('reviewsList') && load('resenas').then(function (items) {
         fill('reviewsList', items.sort(byOrder), function (r) {
           return '<li><blockquote><p>' + esc(r.texto) + '</p></blockquote><p class="review__by"><b>' + esc(r.autor) + '</b>' +
             (r.empresa ? '<span>' + esc(r.empresa) + '</span>' : '') + '</p></li>';
         }, 'reviewsSection');
       }),
-      load('sostenibilidad').then(function (items) {
+      $('csrList') && load('sostenibilidad').then(function (items) {
         items.sort(function (a, b) { return (b.anio || 0) - (a.anio || 0); });
         fill('csrList', items, function (s) {
           return '<li>' + (s.foto ? '<img src="' + esc(src(s.foto)) + '" alt="" loading="lazy">' : '') +
@@ -251,13 +322,12 @@
             (s.descripcion ? '<p>' + esc(s.descripcion) + '</p>' : '') + '</div></li>';
         }, 'csrSection');
       })
-    ].map(function (j) { return j.catch(function (e) { console.error(e); }); }));
+    ].filter(Boolean).map(function (j) { return j.catch(function (e) { console.error(e); }); }));
   }
 
   /* ---------------------------------------------------------- Portada */
   // La primera entrada del panel es el hero; las demás, tarjetas fijas debajo.
   // Sin ninguna, queda el hero que viene escrito en el HTML.
-  var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   function slides() {
     var box = $('heroBox');
     if (!box) return null;
@@ -311,7 +381,7 @@
     if (d.showModal) d.showModal();
   }
 
-  var jobs = [slides(), team(), docs(), deals(), talks(), awards(), valor(), site()].filter(Boolean)
+  var jobs = [slides(), team(), casos(), docs(), deals(), talks(), awards(), valor(), site()].filter(Boolean)
     .map(function (j) { return j.catch(function (e) { console.error(e); }); });
 
   window.VMdatos = Promise.all(jobs);

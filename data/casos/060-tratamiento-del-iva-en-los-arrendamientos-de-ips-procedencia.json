@@ -1,0 +1,11 @@
+{
+  "titulo": "Tratamiento del IVA en los arrendamientos de IPS- Procedencia eventual de la exclusión de IVA en el arrendamiento de inmuebles contratado por Instituciones Prestadoras de Salud (IPS)",
+  "subtitulo": "",
+  "resumen": "VM Legal S.A.S. demandó los Conceptos 1739 de 2019 y 873 de 2022 de la DIAN. La DIAN sostenía dogmáticamente que el arrendamiento comercial contratado por una IPS siempre está gravado con IVA, al catalogarlo como un servicio comercial de un tercero ajeno a la seguridad social y diferenciarlo de los servicios prestados por las EPS. La demandante adujo que las IPS destinan inmuebles para prestar directamente servicios del Plan de Beneficios en Salud (PBS/POS), financiados con recursos de la seguridad social, por lo que negar la exclusión desconocía el artículo 48 de la Constitución Política y el artículo 476 del Estatuto Tributario. El Consejo de Estado declaró la nulidad parcial de los conceptos de la DIAN, al aclarar que, cuando el arrendamiento contratado por la IPS se destine de forma exclusiva al desarrollo de prestaciones inherentes al PBS/POS, opera la exclusión de IVA.",
+  "impacto": [
+    "Protección de los recursos de la salud: Asegura la intangibilidad constitucional de los recursos del sistema de salud, al impedir que servicios de arrendamiento indispensables para la operación hospitalaria del PBS sean gravados con IVA.",
+    "Equidad en el sector salud: Elimina la discriminación doctrinal entre EPS e IPS, mediante la aplicación de un criterio objetivo fundamentado en la destinación del servicio y la fuente de financiación del plan obligatorio."
+  ],
+  "area": "tributario",
+  "orden": 60
+}

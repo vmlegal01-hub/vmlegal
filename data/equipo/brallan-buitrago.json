@@ -1,0 +1,26 @@
+{
+  "nombre": "Brallan Buitrago",
+  "socio": false,
+  "cargo": "Área administrativa",
+  "area": "",
+  "foto": "/uploads/equipo/brallan-buitrago.jpg",
+  "pregrado": "",
+  "posgrado": "",
+  "perfil": "",
+  "orden": 100,
+  "equipos": [
+    "administrativo"
+  ],
+  "practicas": [],
+  "idiomas": [],
+  "publicaciones": [],
+  "membresias": [],
+  "reconocimientos": [],
+  "docencia": [],
+  "experiencia": "",
+  "linkedin": "",
+  "en": {
+    "cargo": "Administration"
+  },
+  "foto_perfil": "/uploads/equipo/brallan-buitrago-alt.jpg"
+}
