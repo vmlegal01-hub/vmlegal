@@ -1,5 +1,6 @@
 {
   "nombre": "GreenEx",
   "logo": "/uploads/clientes/greenex.png",
-  "orden": 205
+  "orden": 205,
+  "destacado": false
 }

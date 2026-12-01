@@ -1,5 +1,6 @@
 {
   "nombre": "Dinámica Contable",
   "logo": "/uploads/clientes/dinamica-contable.png",
-  "orden": 60
+  "orden": 60,
+  "destacado": false
 }

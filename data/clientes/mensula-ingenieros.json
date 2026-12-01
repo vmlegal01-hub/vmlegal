@@ -1,5 +1,6 @@
 {
   "nombre": "Ménsula Ingenieros",
   "logo": "/uploads/clientes/mensula-ingenieros.png",
-  "orden": 250
+  "orden": 250,
+  "destacado": false
 }

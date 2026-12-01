@@ -1,5 +1,6 @@
 {
   "nombre": "Grupo Bios",
   "logo": "/uploads/clientes/grupo-bios.png",
-  "orden": 215
+  "orden": 80,
+  "destacado": true
 }

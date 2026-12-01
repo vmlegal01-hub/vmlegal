@@ -1,5 +1,6 @@
 {
   "nombre": "Uniban",
   "logo": "/uploads/clientes/uniban.png",
-  "orden": 295
+  "orden": 50,
+  "destacado": true
 }

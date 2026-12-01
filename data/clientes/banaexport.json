@@ -1,5 +1,6 @@
 {
   "nombre": "Banaexport",
   "logo": "/uploads/clientes/banaexport.png",
-  "orden": 20
+  "orden": 20,
+  "destacado": false
 }

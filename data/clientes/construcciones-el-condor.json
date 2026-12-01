@@ -1,5 +1,6 @@
 {
   "nombre": "Construcciones El Cóndor",
   "logo": "/uploads/clientes/construcciones-el-condor.png",
-  "orden": 175
+  "orden": 75,
+  "destacado": true
 }

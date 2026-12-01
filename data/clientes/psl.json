@@ -1,5 +1,6 @@
 {
   "nombre": "PSL",
   "logo": "/uploads/clientes/psl.png",
-  "orden": 265
+  "orden": 265,
+  "destacado": false
 }

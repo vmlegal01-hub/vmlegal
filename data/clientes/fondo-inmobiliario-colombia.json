@@ -1,5 +1,6 @@
 {
   "nombre": "Fondo Inmobiliario Colombia",
   "logo": "/uploads/clientes/fondo-inmobiliario-colombia.png",
-  "orden": 195
+  "orden": 195,
+  "destacado": false
 }

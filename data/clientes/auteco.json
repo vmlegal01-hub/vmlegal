@@ -1,5 +1,6 @@
 {
   "nombre": "Auteco",
   "logo": "/uploads/clientes/auteco.png",
-  "orden": 115
+  "orden": 40,
+  "destacado": true
 }

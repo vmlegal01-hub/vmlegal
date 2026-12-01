@@ -1,5 +1,6 @@
 {
   "nombre": "Invesa",
   "logo": "/uploads/clientes/invesa.png",
-  "orden": 50
+  "orden": 65,
+  "destacado": true
 }

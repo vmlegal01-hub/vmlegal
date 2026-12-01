@@ -1,5 +1,6 @@
 {
   "nombre": "Cadena",
   "logo": "/uploads/clientes/cadena.png",
-  "orden": 130
+  "orden": 85,
+  "destacado": true
 }

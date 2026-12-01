@@ -1,5 +1,6 @@
 {
   "nombre": "Emprestur",
   "logo": "/uploads/clientes/emprestur.png",
-  "orden": 185
+  "orden": 185,
+  "destacado": false
 }

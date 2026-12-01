@@ -1,5 +1,6 @@
 {
   "nombre": "Gonvarri Colombia",
   "logo": "/uploads/clientes/gonvarri-colombia.png",
-  "orden": 30
+  "orden": 55,
+  "destacado": true
 }

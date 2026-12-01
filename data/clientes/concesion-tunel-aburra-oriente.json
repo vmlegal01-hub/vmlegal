@@ -1,5 +1,6 @@
 {
   "nombre": "Concesión Túnel Aburrá Oriente",
   "logo": "/uploads/clientes/concesion-tunel-aburra-oriente.png",
-  "orden": 165
+  "orden": 165,
+  "destacado": false
 }

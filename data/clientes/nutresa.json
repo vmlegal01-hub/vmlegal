@@ -1,5 +1,6 @@
 {
   "nombre": "Nutresa",
   "logo": "/uploads/clientes/nutresa.png",
-  "orden": 255
+  "orden": 25,
+  "destacado": true
 }

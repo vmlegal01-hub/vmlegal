@@ -1,5 +1,6 @@
 {
   "nombre": "Loggro",
   "logo": "/uploads/clientes/loggro.png",
-  "orden": 240
+  "orden": 240,
+  "destacado": false
 }

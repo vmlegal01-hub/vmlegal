@@ -1,5 +1,6 @@
 {
   "nombre": "Cartama",
   "logo": "/uploads/clientes/cartama.png",
-  "orden": 10
+  "orden": 60,
+  "destacado": true
 }

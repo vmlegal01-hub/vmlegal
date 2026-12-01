@@ -1277,3 +1277,17 @@ html { scroll-padding-top: 9rem; }
   .marquee__track li[aria-hidden="true"] { display: none; }
   .marquee { -webkit-mask-image: none; mask-image: none; }
 }
+
+/* ---------- Clientes: una línea sobria, logos en gris que toman color al pasar ---------- */
+.proof { background: #fff; border-block: 1px solid var(--vm-line); padding-block: clamp(2.5rem, 1.8rem + 2.5vw, 4rem); }
+.proof__head { display: grid; justify-items: center; text-align: center; gap: var(--sp-2); margin-bottom: var(--sp-6); }
+.proof__head .eyebrow { margin: 0; }
+.proof__title { font-size: var(--fs-lg); font-weight: 300; text-transform: uppercase; letter-spacing: .04em; color: var(--vm-navy); }
+.proof .proof__inner { display: block; }
+.proof .marquee__track li, #clientsSection .marquee__track li { width: clamp(170px, 14vw, 250px); padding: 0 clamp(1rem, 2vw, 2.25rem); }
+.proof .marquee__track img, #clientsSection .marquee__track img {
+  filter: grayscale(1) contrast(1.1); opacity: .62; transition: filter var(--dur) var(--ease), opacity var(--dur) var(--ease);
+}
+.proof .marquee__track li:hover img, #clientsSection .marquee__track li:hover img { filter: none; opacity: 1; }
+.proof .proof__head .eyebrow { justify-self: center; }
+.proof .marquee__track img, #clientsSection .marquee__track img { opacity: .8; filter: grayscale(1) contrast(1.15) brightness(.9); }

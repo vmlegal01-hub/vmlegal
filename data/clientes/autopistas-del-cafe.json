@@ -1,5 +1,6 @@
 {
   "nombre": "Autopistas del Café",
   "logo": "/uploads/clientes/autopistas-del-cafe.png",
-  "orden": 120
+  "orden": 120,
+  "destacado": false
 }

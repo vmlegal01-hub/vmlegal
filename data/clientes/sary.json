@@ -1,5 +1,6 @@
 {
   "nombre": "Sary",
   "logo": "/uploads/clientes/sary.png",
-  "orden": 285
+  "orden": 285,
+  "destacado": false
 }

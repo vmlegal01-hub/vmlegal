@@ -1,5 +1,6 @@
 {
   "nombre": "Conytrac",
   "logo": "/uploads/clientes/conytrac.png",
-  "orden": 180
+  "orden": 180,
+  "destacado": false
 }

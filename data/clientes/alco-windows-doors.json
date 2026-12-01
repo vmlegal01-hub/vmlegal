@@ -1,5 +1,6 @@
 {
   "nombre": "Alco Windows & Doors",
   "logo": "/uploads/clientes/alco-windows-doors.png",
-  "orden": 105
+  "orden": 105,
+  "destacado": false
 }

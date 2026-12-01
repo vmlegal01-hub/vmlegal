@@ -1,5 +1,6 @@
 {
   "nombre": "Clínica Especializada EMMSA",
   "logo": "/uploads/clientes/clinica-especializada-emmsa.png",
-  "orden": 135
+  "orden": 135,
+  "destacado": false
 }

@@ -1,5 +1,6 @@
 {
   "nombre": "Odinsa",
   "logo": "/uploads/clientes/odinsa.png",
-  "orden": 260
+  "orden": 35,
+  "destacado": true
 }

@@ -1,5 +1,6 @@
 {
   "nombre": "Fundación Uniban",
   "logo": "/uploads/clientes/fundacion-uniban.png",
-  "orden": 200
+  "orden": 200,
+  "destacado": false
 }

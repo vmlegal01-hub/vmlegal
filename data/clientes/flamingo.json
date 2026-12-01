@@ -1,5 +1,6 @@
 {
   "nombre": "Flamingo",
   "logo": "/uploads/clientes/flamingo.png",
-  "orden": 190
+  "orden": 70,
+  "destacado": true
 }

@@ -1,5 +1,6 @@
 {
   "nombre": "Argos",
   "logo": "/uploads/clientes/argos.png",
-  "orden": 110
+  "orden": 15,
+  "destacado": true
 }

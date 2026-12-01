@@ -1,5 +1,6 @@
 {
   "nombre": "S&E",
   "logo": "/uploads/clientes/s-e.png",
-  "orden": 275
+  "orden": 275,
+  "destacado": false
 }

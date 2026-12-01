@@ -1,5 +1,6 @@
 {
   "nombre": "Prestigio",
   "logo": "/uploads/clientes/prestigio.png",
-  "orden": 270
+  "orden": 270,
+  "destacado": false
 }

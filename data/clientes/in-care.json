@@ -1,5 +1,6 @@
 {
   "nombre": "In Care",
   "logo": "/uploads/clientes/in-care.png",
-  "orden": 225
+  "orden": 225,
+  "destacado": false
 }

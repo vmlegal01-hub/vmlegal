@@ -1,5 +1,6 @@
 {
   "nombre": "Buenvivir",
   "logo": "/uploads/clientes/buenvivir.png",
-  "orden": 125
+  "orden": 125,
+  "destacado": false
 }

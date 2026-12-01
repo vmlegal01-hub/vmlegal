@@ -305,6 +305,9 @@
         items.sort(byOrder);
         // Carrusel de una línea: la lista va dos veces para que el giro no tenga salto;
         // la copia queda oculta para lectores de pantalla.
+        // Solo los clientes marcados como destacados en el panel (los más grandes del país).
+        var top = items.filter(function (c) { return c.destacado; });
+        if (top.length) items = top;
         var one = items.map(function (c) {
           return '<li>' + (c.logo ? '<img src="' + esc(src(c.logo)) + '" alt="' + esc(c.nombre) + '" width="480" height="192" decoding="async">' : '<span>' + esc(c.nombre) + '</span>') + '</li>';
         }).join('');

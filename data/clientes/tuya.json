@@ -1,5 +1,6 @@
 {
   "nombre": "Tuya",
   "logo": "/uploads/clientes/tuya.png",
-  "orden": 290
+  "orden": 45,
+  "destacado": true
 }

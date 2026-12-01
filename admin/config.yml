@@ -219,6 +219,7 @@ collections:
     fields:
       - { name: nombre, label: Nombre, widget: string }
       - { name: logo, label: Logo, widget: image, required: false, hint: 'PNG con fondo transparente, idealmente horizontal.' }
+      - { name: destacado, label: Mostrar en el carrusel, widget: boolean, default: false, required: false, hint: 'Solo los clientes marcados aparecen en la línea de logos.' }
       - { name: orden, label: Orden, widget: number, value_type: int, default: 100 }
 
   - name: resenas

@@ -1,5 +1,6 @@
 {
   "nombre": "Grupo Éxito",
   "logo": "/uploads/clientes/grupo-exito.png",
-  "orden": 220
+  "orden": 20,
+  "destacado": true
 }

@@ -156,6 +156,8 @@ window.VMi18n = (function () {
     /* --- Metadatos del documento --- */
     /* --- Páginas internas, panel y contenido generado desde JSON --- */
     "Sobre nosotros": "About us",
+    "Empresas líderes del país eligen a VM Legal": "Leading Colombian companies choose VM Legal",
+    "Nuestros clientes": "Our clients",
     "Ver todos los clientes": "See all clients",
     "Inversión extranjera y operaciones con el exterior, en regla con el Banco de la República.": "Foreign investment and cross-border operations, compliant with Banco de la República rules.",
     "Contratos y operaciones que sostienen su negocio, negociados para protegerlo.": "Contracts and transactions that support your business, negotiated to protect it.",

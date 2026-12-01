@@ -1,5 +1,6 @@
 {
   "nombre": "Concesión Ruta al Mar",
   "logo": "/uploads/clientes/concesion-ruta-al-mar.png",
-  "orden": 160
+  "orden": 160,
+  "destacado": false
 }

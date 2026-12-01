@@ -1,5 +1,6 @@
 {
   "nombre": "SP Ingenieros",
   "logo": "/uploads/clientes/sp-ingenieros.png",
-  "orden": 280
+  "orden": 280,
+  "destacado": false
 }

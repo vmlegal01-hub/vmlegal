@@ -1,5 +1,6 @@
 {
   "nombre": "Indural",
   "logo": "/uploads/clientes/indural.png",
-  "orden": 40
+  "orden": 40,
+  "destacado": false
 }

@@ -1,5 +1,6 @@
 {
   "nombre": "Comodísimos",
   "logo": "/uploads/clientes/comodisimos.png",
-  "orden": 150
+  "orden": 150,
+  "destacado": false
 }

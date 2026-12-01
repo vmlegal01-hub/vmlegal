@@ -1,5 +1,6 @@
 {
   "nombre": "Concesión La Pintada",
   "logo": "/uploads/clientes/concesion-la-pintada.png",
-  "orden": 155
+  "orden": 155,
+  "destacado": false
 }
