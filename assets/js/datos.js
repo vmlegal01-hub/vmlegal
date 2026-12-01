@@ -303,7 +303,8 @@
     return Promise.all([
       $('clientsSection') && load('clientes').then(function (items) {
         items.sort(byOrder);
-        $('clientsList').innerHTML = items.map(function (c) {
+        var lim = +$('clientsList').dataset.limit || 0;   // el inicio muestra solo unos pocos
+        $('clientsList').innerHTML = (lim ? items.slice(0, lim) : items).map(function (c) {
           return '<li>' + (c.logo ? '<img src="' + esc(src(c.logo)) + '" alt="' + esc(c.nombre) + '" loading="lazy">' : '<span>' + esc(c.nombre) + '</span>') + '</li>';
         }).join('');
         $('clientsSection').hidden = !items.length;
