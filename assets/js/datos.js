@@ -339,7 +339,7 @@
         '<h1 class="hero__title">' + esc(h.titulo) + '</h1>' +
         (h.texto ? '<p class="hero__text">' + esc(h.texto) + '</p>' : '') +
         (h.enlace ? '<a class="hero__cta" href="' + esc(src(h.enlace)) + '">' + esc(h.boton || 'Ver más') + ' ' + ARROW + '</a>' : '');
-      if (h.imagen) box.parentNode.style.background =
+      if (h.imagen) box.closest('.hero').style.background =
         'linear-gradient(90deg, rgba(18,70,111,.92), rgba(18,70,111,.4)), url("' + esc(src(h.imagen)) + '") center / cover';
       fill('heroCards', items, function (s) {
         return '<li class="quick__card">' + (s.antetitulo ? '<p class="quick__kicker">' + esc(s.antetitulo) + '</p>' : '') +

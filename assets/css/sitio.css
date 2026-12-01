@@ -1187,3 +1187,43 @@ html { scroll-padding-top: 9rem; }
 .person:focus-visible, .subnav a:focus-visible, .mas:focus-visible { outline: 3px solid var(--vm-teal); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .arriba, .mas span, .faq__item summary::after, .case summary::after { transition: none; } }
 @media (min-width: 900px) { .story > .mas { grid-column: 2; justify-self: start; margin-top: calc(-1 * var(--sp-5)); } }
+
+/* =====================================================================
+   ESTÉTICA 2026-12 · fotos completas junto al texto (sin recortes)
+   ===================================================================== */
+.hero__grid, .p-hero__grid { display: grid; gap: var(--sp-7); align-items: center; }
+.hero--split .hero__inner { padding: clamp(2.5rem, 1.5rem + 4vw, 4.5rem) 0 0; }
+.hero--split .hero__grid { padding-bottom: clamp(5.5rem, 4rem + 6vw, 9rem); }
+.p-hero--split { padding-bottom: clamp(5rem, 3.5rem + 6vw, 8.5rem); }
+@media (min-width: 960px) {
+  .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2.5rem, 4vw, 5rem); }
+  .hero--split .hero__inner { padding: 0; }
+  .hero--split .hero__grid { padding-top: clamp(3rem, 2rem + 3vw, 5rem); }
+  .p-hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 4vw, 5rem); }
+}
+
+/* Foto enmarcada: se ve completa (proporción natural) con el marco de línea de la marca. */
+.hero__photo, .p-hero__photo { position: relative; margin: 0; }
+.hero__photo::before, .p-hero__photo::before {
+  content: ""; position: absolute; inset: 18px -18px -18px 18px; z-index: 0;
+  border: 1px solid rgba(255,255,255,.35); border-radius: var(--radius-lg);
+}
+.hero__photo img, .p-hero__photo img {
+  position: relative; z-index: 1; display: block; width: 100%; height: auto;
+  border-radius: var(--radius-lg); box-shadow: 0 30px 60px rgba(6, 24, 40, .35);
+}
+@media (max-width: 959px) {
+  .hero__photo, .p-hero__photo { margin-right: 18px; }
+  .p-hero__photo { order: 2; }
+}
+.p-hero__text .p-hero__lead { max-width: 52ch; }
+
+/* ---------- Pulido general ---------- */
+.quick__card { border-top: 3px solid var(--vm-teal); transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.quick__card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.partner { transition: box-shadow var(--dur) var(--ease); }
+.partner:hover { box-shadow: var(--shadow-md); }
+.values li { transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+.values li:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.btn:focus-visible, .hero__cta:focus-visible { outline: 3px solid var(--vm-teal); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .quick__card, .values li { transition: none; } }
