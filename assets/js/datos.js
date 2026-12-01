@@ -303,10 +303,14 @@
     return Promise.all([
       $('clientsSection') && load('clientes').then(function (items) {
         items.sort(byOrder);
-        var lim = +$('clientsList').dataset.limit || 0;   // el inicio muestra solo unos pocos
-        $('clientsList').innerHTML = (lim ? items.slice(0, lim) : items).map(function (c) {
-          return '<li>' + (c.logo ? '<img src="' + esc(src(c.logo)) + '" alt="' + esc(c.nombre) + '" loading="lazy">' : '<span>' + esc(c.nombre) + '</span>') + '</li>';
+        // Carrusel de una línea: la lista va dos veces para que el giro no tenga salto;
+        // la copia queda oculta para lectores de pantalla.
+        var one = items.map(function (c) {
+          return '<li>' + (c.logo ? '<img src="' + esc(src(c.logo)) + '" alt="' + esc(c.nombre) + '" width="480" height="192" decoding="async">' : '<span>' + esc(c.nombre) + '</span>') + '</li>';
         }).join('');
+        var track = $('clientsList');
+        track.innerHTML = one + one.replace(/<li>/g, '<li aria-hidden="true">').replace(/ alt="[^"]*"/g, ' alt=""');
+        track.style.setProperty('--vueltas', Math.max(20, items.length * 2.6) + 's');
         $('clientsSection').hidden = !items.length;
       }),
       $('reviewsList') && load('resenas').then(function (items) {
