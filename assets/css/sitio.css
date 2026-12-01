@@ -1227,3 +1227,24 @@ html { scroll-padding-top: 9rem; }
 .values li:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
 .btn:focus-visible, .hero__cta:focus-visible { outline: 3px solid var(--vm-teal); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .quick__card, .values li { transition: none; } }
+
+/* ---------- Logos de clientes: cuadrícula pareja (inicio y Sobre VM Legal) ---------- */
+.proof { background: var(--vm-mist-soft); border-bottom: 0; }
+.proof__inner { gap: var(--sp-5); }
+@media (min-width: 900px) { .proof__inner { grid-template-columns: 1fr; } }
+.proof .eyebrow { justify-self: start; }
+.proof .logos__track, #clientsSection .logos__track {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--sp-3);
+}
+@media (min-width: 640px)  { .proof .logos__track, #clientsSection .logos__track { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1100px) { .proof .logos__track, #clientsSection .logos__track { grid-template-columns: repeat(6, 1fr); } }
+.proof .logos__track li, #clientsSection .logos__track li {
+  height: auto; padding: var(--sp-3) var(--sp-4); background: #fff; border: 1px solid var(--vm-line); border-radius: var(--radius); display: grid; place-items: center;
+  transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.proof .logos__track li:hover, #clientsSection .logos__track li:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.proof .logos__track img, #clientsSection .logos__track img {
+  width: 100%; max-width: 220px; max-height: none; height: auto; aspect-ratio: 5 / 2; object-fit: contain;
+  filter: none; opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) { .proof .logos__track li, #clientsSection .logos__track li { transition: none; } }
