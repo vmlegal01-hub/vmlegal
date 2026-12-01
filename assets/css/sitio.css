@@ -1291,3 +1291,21 @@ html { scroll-padding-top: 9rem; }
 .proof .marquee__track li:hover img, #clientsSection .marquee__track li:hover img { filter: none; opacity: 1; }
 .proof .proof__head .eyebrow { justify-self: center; }
 .proof .marquee__track img, #clientsSection .marquee__track img { opacity: .8; filter: grayscale(1) contrast(1.15) brightness(.9); }
+
+/* =====================================================================
+   MINIMALISTA 2026-12 · menos texto, menos ruido visual
+   ===================================================================== */
+/* Tarjetas y circulares fuera de su página: solo título y enlace. */
+.quick__card > p:not(.quick__kicker) { display: none; }
+.quick__card h2 { margin-bottom: var(--sp-4); }
+#latestDocs .circular p, #areaDocs .circular p { display: none; }
+.partners--compact .partner__sum { display: none; }
+/* Valores y servicios: títulos limpios. */
+.values li { padding: var(--sp-5); box-shadow: none; border: 1px solid var(--vm-line); border-top: 3px solid var(--vm-teal); }
+.values h3 { margin-top: 0; }
+.services li { padding: var(--sp-4) var(--sp-5); }
+.statement__cols h3 { font-size: var(--fs-lg); font-weight: 300; letter-spacing: .04em; color: #fff; }
+.statement__cols { margin-top: var(--sp-7); }
+/* Menos sombras y bordes. */
+.circular, .person, .partner, .quick__card { box-shadow: none; }
+.site-footer__brand img { width: 110px; }
