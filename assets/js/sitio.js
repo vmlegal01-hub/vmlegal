@@ -138,6 +138,69 @@
     });
   }
 
+  /* ===================  Textos resumidos con "+"  ================== */
+  /* Todo [data-clamp="N"] muestra N líneas; si el texto es más largo aparece
+     un botón "+ Ver más". Se revisa de nuevo al cambiar de idioma o de ancho,
+     porque el contenido pintado desde JSON se vuelve a crear. */
+  function resumir() {
+    document.querySelectorAll('[data-clamp]').forEach(function (el) {
+      el.style.setProperty('--clamp', el.dataset.clamp);
+      var btn = el.nextElementSibling && el.nextElementSibling.classList.contains('mas') ? el.nextElementSibling : null;
+      if (el.classList.contains('is-open')) return;
+      var largo = el.scrollHeight > el.clientHeight + 4;
+      el.classList.toggle('is-clamped', largo);
+      if (largo && !btn) {
+        btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'mas'; btn.setAttribute('aria-expanded', 'false');
+        btn.innerHTML = '<span aria-hidden="true">+</span> <b>' + t('Ver más') + '</b>';
+        el.insertAdjacentElement('afterend', btn);
+      } else if (!largo && btn) btn.remove();
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('.mas');
+    if (!btn) return;
+    var el = btn.previousElementSibling, open = !el.classList.contains('is-open');
+    el.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.innerHTML = '<span aria-hidden="true">' + (open ? '−' : '+') + '</span> <b>' + t(open ? 'Ver menos' : 'Ver más') + '</b>';
+  });
+  resumir();
+  onLang(function () { setTimeout(resumir, 0); });
+  var anchoPrevio = innerWidth;
+  window.addEventListener('resize', function () {
+    if (innerWidth === anchoPrevio) return;   // en móvil la barra del navegador cambia el alto
+    anchoPrevio = innerWidth; clearTimeout(resumir.t); resumir.t = setTimeout(resumir, 200);
+  });
+
+  /* ===================  Navegación "En esta página"  ================ */
+  /* Oculta los enlaces a secciones vacías y marca la sección visible. */
+  document.querySelectorAll('.subnav a').forEach(function (a) {
+    var sec = document.getElementById(a.hash.slice(1));
+    if (!sec || sec.hidden) a.parentNode.remove();
+  });
+  var subLinks = Array.prototype.slice.call(document.querySelectorAll('.subnav a'));
+  if (subLinks.length && 'IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        subLinks.forEach(function (a) {
+          var on = a.hash === '#' + en.target.id;
+          a.classList.toggle('is-on', on);
+          if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    subLinks.forEach(function (a) { spy.observe(document.getElementById(a.hash.slice(1))); });
+  }
+
+  /* ===================  Volver arriba  =============================== */
+  var arriba = document.createElement('a');
+  arriba.href = '#contenido'; arriba.className = 'arriba'; arriba.setAttribute('aria-label', t('Volver arriba'));
+  arriba.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+  document.body.appendChild(arriba);
+  window.addEventListener('scroll', function () { arriba.classList.toggle('is-on', window.scrollY > 900); }, { passive: true });
+
   /* ===================  Desplegables  ================================= */
   document.querySelectorAll('.disclose__trigger').forEach(function (btn) {
     var label = btn.querySelector('span');

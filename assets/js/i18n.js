@@ -156,6 +156,16 @@ window.VMi18n = (function () {
     /* --- Metadatos del documento --- */
     /* --- Páginas internas, panel y contenido generado desde JSON --- */
     "Sobre nosotros": "About us",
+    "Ver más": "Read more",
+    "Ver menos": "Read less",
+    "Volver arriba": "Back to top",
+    "En esta página": "On this page",
+    "Confían en nosotros": "They trust us",
+    "Operaciones": "Transactions",
+    "Valores": "Values",
+    "Experiencia": "Experience",
+    "Corporativo": "Corporate",
+    "Administrativo": "Administration",
     "Sobre VM Legal": "About VM Legal",
     "Demandas de nulidad": "Annulment actions",
     "Clientes y testimonios": "Clients and testimonials",

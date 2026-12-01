@@ -1106,3 +1106,84 @@ body.nav-locked { overflow: hidden; }
 .site-footer__legal { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); }
 .site-footer__legal a { color: rgba(255,255,255,.6); text-decoration: underline; }
 .site-footer__legal a:hover { color: #fff; }
+
+/* =====================================================================
+   UX 2026-12 · textos resumidos, navegación de página, legibilidad
+   ===================================================================== */
+
+/* ---------- Texto resumido con botón "+" ---------- */
+[data-clamp] { max-height: calc(var(--clamp, 4) * 1lh); overflow: hidden; }
+[data-clamp].is-clamped { -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent); }
+[data-clamp].is-open { max-height: none; -webkit-mask-image: none; mask-image: none; }
+.story__text[data-clamp] { display: block; }
+.story__text[data-clamp] > * + * { margin-top: var(--sp-4); }
+.mas {
+  display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; margin-top: var(--sp-2);
+  font-family: var(--font-display); font-size: var(--fs-xs); letter-spacing: .16em; text-transform: uppercase; color: var(--vm-teal);
+}
+.mas span {
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  border: 1px solid currentColor; font-family: var(--font-body); font-size: 1.1rem; letter-spacing: 0; line-height: 1;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.mas:hover span, .mas:focus-visible span { background: var(--vm-teal); color: #fff; }
+.mas b { font-weight: 400; }
+.reviews .mas, .csr .mas { margin-top: var(--sp-1); }
+
+/* ---------- Acordeones con "+" (preguntas y demandas) ---------- */
+.faq__item summary .chev, .case .chev { display: none; }
+.faq__item summary::after, .case summary::after {
+  content: "+"; flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid var(--vm-teal); color: var(--vm-teal); font-size: 1.25rem; line-height: 1;
+  transition: transform var(--dur) var(--ease), background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.faq__item[open] summary::after, .case[open] summary::after { transform: rotate(45deg); background: var(--vm-teal); color: #fff; }
+.faq__item summary:hover::after, .case summary:hover::after { background: var(--vm-teal); color: #fff; }
+.faq__list { max-width: none; }
+
+/* ---------- Navegación "En esta página" ---------- */
+.subnav { position: sticky; top: 66px; z-index: 70; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--vm-line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+@media (min-width: 1024px) { .subnav { top: 84px; } }
+.subnav__inner { display: flex; align-items: center; gap: var(--sp-5); min-height: 52px; }
+.subnav__label { flex: none; font-family: var(--font-display); font-size: var(--fs-xs); letter-spacing: .2em; text-transform: uppercase; color: var(--vm-muted); }
+.subnav ul { display: flex; flex-wrap: wrap; gap: .25rem .4rem; padding-block: .5rem; }
+.subnav a {
+  display: inline-flex; align-items: center; min-height: 36px; padding: .3rem .85rem; border-radius: var(--radius-pill);
+  font-size: var(--fs-sm); color: var(--vm-slate); transition: background var(--dur), color var(--dur);
+}
+.subnav a:hover { background: var(--vm-mist-soft); color: var(--vm-navy); }
+.subnav a.is-on { background: var(--vm-navy); color: #fff; }
+@media (max-width: 767px) {
+  .subnav { position: static; }
+  .subnav__label { display: none; }
+}
+html { scroll-padding-top: 9rem; }
+
+/* ---------- Prueba social en el inicio ---------- */
+.proof { border-bottom: 1px solid var(--vm-line); }
+.proof__inner { display: grid; gap: var(--sp-4); }
+@media (min-width: 900px) { .proof__inner { grid-template-columns: auto 1fr; align-items: center; gap: var(--sp-7); } .proof .eyebrow { margin: 0; } }
+.proof .logos__track { justify-content: space-between; gap: var(--sp-5) var(--sp-6); }
+.proof .logos__track img { max-height: 52px; max-width: 140px; filter: grayscale(1); opacity: .8; transition: filter var(--dur), opacity var(--dur); }
+.proof .logos__track li:hover img { filter: none; opacity: 1; }
+
+/* ---------- Legibilidad: líneas de 65-80 caracteres ---------- */
+.story__text, .case__body p, .case__body ul, .profile__block p, .profile__block ul, .partner__bio, .section-lead { max-width: 75ch; }
+.hero__text, .p-hero__lead { max-width: 60ch; }
+
+/* ---------- Volver arriba ---------- */
+.arriba {
+  position: fixed; right: var(--gutter); bottom: calc(var(--gutter) + 8px); z-index: 60;
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  background: var(--vm-navy); color: #fff; box-shadow: var(--shadow-md);
+  opacity: 0; transform: translateY(12px); pointer-events: none;
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease), background var(--dur);
+}
+.arriba.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.arriba:hover { background: var(--vm-teal); }
+.arriba svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Detalles de pulido ---------- */
+.person:focus-visible, .subnav a:focus-visible, .mas:focus-visible { outline: 3px solid var(--vm-teal); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .arriba, .mas span, .faq__item summary::after, .case summary::after { transition: none; } }
+@media (min-width: 900px) { .story > .mas { grid-column: 2; justify-self: start; margin-top: calc(-1 * var(--sp-5)); } }

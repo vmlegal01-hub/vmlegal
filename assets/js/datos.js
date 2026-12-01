@@ -105,7 +105,7 @@
       '<div class="partner__body"><h3><a href="' + perfilUrl(m) + '">' + esc(m.nombre) + '</a></h3>' +
       (L(m, 'cargo') ? '<p class="member__role">' + esc(L(m, 'cargo')) + '</p>' : '') +
       (compact ? (L(m, 'posgrado') ? '<p class="partner__sum">' + esc(L(m, 'posgrado')) + '</p>' : '')
-               : edu(m) + (L(m, 'perfil') ? '<p class="partner__bio">' + esc(L(m, 'perfil')) + '</p>' : '') + tags(m)) +
+               : edu(m) + (L(m, 'perfil') ? '<p class="partner__bio" data-clamp="4">' + esc(L(m, 'perfil')) + '</p>' : '') + tags(m)) +
       '<a class="link-arrow" href="' + perfilUrl(m) + '">' + T('Ver perfil') + ' ' + ARROW + '</a>' +
       '</div></li>';
   }
@@ -139,7 +139,7 @@
         '<li><a class="link-arrow" href="mailto:info@vmlegal.com.co">info@vmlegal.com.co</a></li>' +
         (m.linkedin ? '<li><a class="link-arrow" href="' + esc(m.linkedin) + '" target="_blank" rel="noopener">LinkedIn ' + OUT + '</a></li>' : '') +
       '</ul>' +
-      (L(m, 'perfil') ? '<div class="profile__block"><h2>' + T('Perfil') + '</h2><p>' + esc(L(m, 'perfil')) + '</p></div>' : '') +
+      (L(m, 'perfil') ? '<div class="profile__block"><h2>' + T('Perfil') + '</h2><p data-clamp="6">' + esc(L(m, 'perfil')) + '</p></div>' : '') +
       (L(m, 'experiencia') ? '<div class="profile__block"><h2>' + T('Experiencia profesional') + '</h2><p>' + esc(L(m, 'experiencia')) + '</p></div>' : '') +
       list('Educación', estudios) + list('Idiomas', m.idiomas) + list('Experiencia docente', m.docencia) +
       list('Publicaciones', m.publicaciones) + list('Membresías', m.membresias) + list('Reconocimientos y rankings', m.reconocimientos) +
@@ -310,7 +310,7 @@
       }),
       $('reviewsList') && load('resenas').then(function (items) {
         fill('reviewsList', items.sort(byOrder), function (r) {
-          return '<li><blockquote><p>' + esc(r.texto) + '</p></blockquote><p class="review__by"><b>' + esc(r.autor) + '</b>' +
+          return '<li><blockquote><p data-clamp="4">' + esc(r.texto) + '</p></blockquote><p class="review__by"><b>' + esc(r.autor) + '</b>' +
             (r.empresa ? '<span>' + esc(r.empresa) + '</span>' : '') + '</p></li>';
         }, 'reviewsSection');
       }),
@@ -319,7 +319,7 @@
         fill('csrList', items, function (s) {
           return '<li>' + (s.foto ? '<img src="' + esc(src(s.foto)) + '" alt="" loading="lazy">' : '') +
             '<div><span class="csr__year">' + esc(s.anio) + '</span><h3>' + esc(s.titulo) + '</h3>' +
-            (s.descripcion ? '<p>' + esc(s.descripcion) + '</p>' : '') + '</div></li>';
+            (s.descripcion ? '<p data-clamp="3">' + esc(s.descripcion) + '</p>' : '') + '</div></li>';
         }, 'csrSection');
       })
     ].filter(Boolean).map(function (j) { return j.catch(function (e) { console.error(e); }); }));
