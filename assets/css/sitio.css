@@ -1248,3 +1248,10 @@ html { scroll-padding-top: 9rem; }
   filter: none; opacity: 1;
 }
 @media (prefers-reduced-motion: reduce) { .proof .logos__track li, #clientsSection .logos__track li { transition: none; } }
+
+/* Logos sin fondo ni tarjeta: solo el logo, todos del mismo tamaño visual. */
+.proof { background: #fff; border-bottom: 1px solid var(--vm-line); }
+#clientsSection { background: #fff; }
+.proof .logos__track li, #clientsSection .logos__track li { padding: var(--sp-2); background: none; border: 0; border-radius: 0; box-shadow: none; transform: none; }
+.proof .logos__track li:hover, #clientsSection .logos__track li:hover { box-shadow: none; transform: none; }
+.proof .logos__track img, #clientsSection .logos__track img { max-width: 200px; }
