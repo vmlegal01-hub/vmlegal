@@ -1309,3 +1309,7 @@ html { scroll-padding-top: 9rem; }
 /* Menos sombras y bordes. */
 .circular, .person, .partner, .quick__card { box-shadow: none; }
 .site-footer__brand img { width: 110px; }
+
+/* Formularios por correo: datos de contacto directos y aviso tras abrir el correo. */
+.s-form__direct { margin-top: calc(-1 * var(--sp-2)); font-size: var(--fs-sm); color: var(--vm-muted); }
+.s-form__direct a, .s-form__ok a { color: var(--vm-teal); text-decoration: underline; }

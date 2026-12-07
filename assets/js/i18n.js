@@ -156,6 +156,9 @@ window.VMi18n = (function () {
     /* --- Metadatos del documento --- */
     /* --- Páginas internas, panel y contenido generado desde JSON --- */
     "Sobre nosotros": "About us",
+    "Abrir correo y enviar": "Open email and send",
+    "También puede escribirnos a": "You can also email us at",
+    "o llamarnos al": "or call us at",
     "Empresas líderes del país eligen a VM Legal": "Leading Colombian companies choose VM Legal",
     "Nuestros clientes": "Our clients",
     "Ver todos los clientes": "See all clients",

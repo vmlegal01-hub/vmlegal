@@ -343,27 +343,21 @@
     apply();
   }
 
-  /* ===================  Validación y envío de formularios  ============ */
-  // Contacto y hojas de vida se reenvían por FormSubmit a info@vmlegal.com.co:
-  // sin cuenta ni backend propio; el sitio no guarda los mensajes.
-  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/info@vmlegal.com.co';
-  var MAX_FILE = 5 * 1024 * 1024;   // 5 MB: suficiente para una hoja de vida en PDF
-  var FILE_OK = /\.(pdf|docx?)$/i;
+  /* ===================  Formularios: abren el correo del visitante  ==== */
+  // Sin servidor ni servicios externos: al enviar se abre el programa de correo
+  // del visitante con un mensaje para info@vmlegal.com.co ya escrito; él lo envía.
+  var DESTINO = 'info@vmlegal.com.co';
 
   var messages = {
     'f-nombre': 'Por favor indíquenos su nombre.',
     'f-email':  'Necesitamos un correo válido para responderle.',
     'f-msg':    'Cuéntenos brevemente en qué podemos ayudarle.',
     'f-hab':    'Necesitamos su autorización para tratar los datos.',
-    'f-cv':     'Adjunte su hoja de vida en PDF o Word, de máximo 5 MB.',
     'f-uni':    'Indíquenos su universidad.'
   };
 
   document.querySelectorAll('form[data-form]').forEach(function (form) {
     var ok = form.querySelector('[data-ok]');
-    var fail = form.querySelector('[data-fail]');
-    var send = form.querySelector('button[type="submit"]');
-    var idle = send.textContent.trim();
 
     function showError(field, msg) {
       var box = form.querySelector('[data-error-for="' + field.id + '"]');
@@ -374,85 +368,44 @@
     }
 
     function validate(field) {
-      var value = field.type === 'checkbox' ? field.checked
-                : field.type === 'file' ? field.files.length : field.value.trim();
+      var value = field.type === 'checkbox' ? field.checked : field.value.trim();
       var msg = '';
       if (field.required && !value) {
         msg = messages[field.id] || 'Este campo es obligatorio.';
       } else if (field.type === 'email' && value && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
         msg = messages['f-email'];
-      } else if (field.type === 'file' && value) {
-        var f = field.files[0];
-        if (!FILE_OK.test(f.name) || f.size > MAX_FILE) msg = messages[field.id];
       }
       showError(field, msg);
       return !msg;
     }
 
-    var fields = Array.prototype.slice.call(form.querySelectorAll('[required], input[type="file"]'));
+    var fields = Array.prototype.slice.call(form.querySelectorAll('[required]'));
     fields.forEach(function (field) {
       field.addEventListener('blur', function () { validate(field); });
-      field.addEventListener(field.type === 'file' ? 'change' : 'input', function () {
-        if (field.type === 'file' || field.classList.contains('is-invalid')) validate(field);
-      });
+      field.addEventListener('input', function () { if (field.classList.contains('is-invalid')) validate(field); });
     });
-
-    function label(txt) {
-      send.textContent = t(txt);
-      onLang(function () { send.textContent = t(txt); });
-    }
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var first = null;
       fields.forEach(function (field) { if (!validate(field) && !first) first = field; });
       if (first) { first.focus(); return; }
+      if (form.elements.sitio_web && form.elements.sitio_web.value) return;   // trampa contra bots
 
-      // Todos los campos con name viajan tal cual, más el archivo y el origen.
-      var cv = form.dataset.form === 'hoja_vida';
-      var data = new FormData();
+      // Cada campo lleno va como "Etiqueta: valor", con la etiqueta que ve el visitante.
+      var lines = [];
       Array.prototype.forEach.call(form.elements, function (el) {
-        if (!el.name || el.type === 'file') return;
-        if (el.name === 'sitio_web') data.append('_honey', el.value);
-        else if (el.name === 'habeas') data.append('Autoriza tratamiento de datos', el.checked ? 'Sí' : 'No');
-        else if (el.value.trim()) data.append(el.name, el.value.trim());
+        if (!el.name || el.name === 'sitio_web' || el.name === 'habeas' || !el.value.trim()) return;
+        var lab = form.querySelector('label[for="' + el.id + '"]');
+        lines.push((lab ? lab.textContent.replace(/\*/g, '').trim() : el.name) + ': ' + el.value.trim());
       });
-      var nombre = form.elements.nombre.value.trim();
-      data.append('_subject', (cv ? 'Hoja de vida · ' : 'Solicitud de asesoría · ') + nombre);
-      data.append('_replyto', form.elements.email.value.trim());
-      data.append('_template', 'table');
-      data.append('_captcha', 'false');
-      if (cookieChoice() === 'si') Object.keys(visitOrigin).forEach(function (k) { if (visitOrigin[k]) data.append(k, visitOrigin[k]); });
-      var fileInput = form.querySelector('input[type="file"]');
-      if (fileInput && fileInput.files[0]) data.append('attachment', fileInput.files[0]);
+      lines.push('', 'Autorizo el tratamiento de mis datos conforme a la Política de Tratamiento de Datos de VM Legal.');
+      var cv = form.dataset.form === 'hoja_vida';
+      if (cv) lines.push('', '(Adjunto mi hoja de vida a este correo.)');
+      var asunto = (cv ? 'Hoja de vida · ' : 'Solicitud de asesoría · ') + form.elements.nombre.value.trim();
 
-      send.disabled = true;
-      if (fail) fail.hidden = true;
-      label('Enviando…');
-
-      fetch(FORM_ENDPOINT, { method: 'POST', headers: { Accept: 'application/json' }, body: data }).then(function (r) {
-        return r.json().then(function (j) {
-          if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'HTTP ' + r.status);
-        });
-      }).then(function () {
-        if (ok) ok.hidden = false;
-        label('Solicitud enviada');
-        Array.prototype.forEach.call(form.elements, function (f) { f.disabled = true; });
-      }).catch(function (err) {
-        console.error('Formulario:', err);
-        if (fail) {
-          // Plan B sin servidor: el enlace abre el correo del visitante con el mensaje escrito.
-          var lines = [];
-          data.forEach(function (v, k) { if (typeof v === 'string' && k.charAt(0) !== '_') lines.push(k + ': ' + v); });
-          var link = fail.querySelector('a');
-          link.href = 'mailto:info@vmlegal.com.co?subject=' + encodeURIComponent(data.get('_subject')) +
-            '&body=' + encodeURIComponent(lines.join('\n'));
-          link.textContent = t('Enviar por correo');
-          fail.hidden = false;
-        }
-        send.disabled = false;
-        label(idle);
-      });
+      location.href = 'mailto:' + DESTINO + '?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(lines.join('\n'));
+      if (ok) ok.hidden = false;
     });
   });
 
