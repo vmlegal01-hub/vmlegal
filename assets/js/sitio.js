@@ -113,9 +113,11 @@
   }
 
   /* ===================  Página actual en el menú  ==================== */
-  var here = location.pathname.split('/').pop() || 'index.html';
+  // Compara rutas sin ".html", "index" ni barra final: sirve en el sitio estático y en WordPress.
+  function ruta(p) { return p.replace(/index\.html$/, '').replace(/\.html$/, '').replace(/\/$/, ''); }
+  var here = ruta(location.pathname);
   document.querySelectorAll('.nav__link').forEach(function (a) {
-    var on = a.getAttribute('href') === here;
+    var on = ruta(a.pathname) === here;
     a.classList.toggle('is-current', on);
     if (on) a.setAttribute('aria-current', 'page');
   });

@@ -13,6 +13,14 @@
 
   function $(id) { return document.getElementById(id); }
 
+  // En WordPress (window.VM_HOME) las páginas no terminan en .html y los datos
+  // salen de /data/; en el sitio estático todo es relativo, como siempre.
+  function u(h) {
+    if (!window.VM_HOME || /^(https?:|mailto:|tel:|#)/.test(h)) return h;
+    return window.VM_HOME + h.replace(/^\/+/, '').replace(/^index\.html/, '').replace(/\.html(?=$|[?#])/, '/');
+  }
+  var DATA = window.VM_DATA || 'data/';
+
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -24,6 +32,7 @@
   function src(p) {
     p = String(p || '');
     if (/^https?:\/\//.test(p)) return p;
+    if (/\.html(?=$|[?#])/.test(p)) return u(p);
     // Nombres con espacios o tildes subidos antes de la regla del panel.
     try { p = decodeURI(p); } catch (e) { /* ya venía codificado a medias */ }
     return encodeURI(p.replace(/^\/+/, ''));
@@ -55,7 +64,7 @@
     // GitHub Pages guarda en caché 10 min; el parámetro fuerza la versión
     // recién publicada desde el panel.
     if (!cache[name]) {
-      cache[name] = fetch('data/' + name + '.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+      cache[name] = fetch(DATA + name + '.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) {
         if (!r.ok) throw new Error(name + ' → ' + r.status);
         return r.json();
       }).then(function (d) { return d.items || []; });
@@ -88,11 +97,11 @@
   };
   var EQUIPOS = ['consultoria', 'litigio', 'corporativo', 'cambiario', 'administrativo'];
 
-  function perfilUrl(m) { return 'perfil.html?p=' + encodeURIComponent(m.slug || ''); }
+  function perfilUrl(m) { return u('perfil.html') + '?m=' + encodeURIComponent(m.slug || ''); }
   function tags(m) {
     var t = (m.practicas || []).filter(function (k) { return PRACTICAS[k]; });
     return t.length ? '<ul class="tags">' + t.map(function (k) {
-      return '<li><a href="' + PRACTICAS[k][1] + '">' + T(PRACTICAS[k][0]) + '</a></li>';
+      return '<li><a href="' + u(PRACTICAS[k][1]) + '">' + T(PRACTICAS[k][0]) + '</a></li>';
     }).join('') + '</ul>' : '';
   }
   function photo(m, url, w, h) {
@@ -125,9 +134,9 @@
 
   function perfil(all) {
     var box = $('perfil');
-    var slug = new URLSearchParams(location.search).get('p');
+    var q = new URLSearchParams(location.search), slug = q.get('m') || q.get('p');
     var m = all.filter(function (x) { return x.slug === slug; })[0];
-    if (!m) { box.innerHTML = '<p class="profile__msg">' + T('No encontramos este perfil.') + ' <a href="equipo.html">' + T('Ver todo el equipo') + '</a></p>'; return; }
+    if (!m) { box.innerHTML = '<p class="profile__msg">' + T('No encontramos este perfil.') + ' <a href="' + u('equipo.html') + '">' + T('Ver todo el equipo') + '</a></p>'; return; }
     document.title = m.nombre + ' | VM Legal';
     $('perfilCrumb').textContent = m.nombre;
     var estudios = [L(m, 'pregrado'), L(m, 'posgrado')].join(' · ').split(' · ').filter(Boolean);
@@ -135,7 +144,7 @@
       '<div class="profile__body">' +
       '<p class="eyebrow">' + esc(L(m, 'cargo') || T('Equipo')) + '</p><h1 class="profile__name">' + esc(m.nombre) + '</h1>' + tags(m) +
       '<ul class="profile__contact">' +
-        '<li><a class="btn btn--primary" href="contacto.html">' + T('Agendar una asesoría') + '</a></li>' +
+        '<li><a class="btn btn--primary" href="' + u('contacto.html') + '">' + T('Agendar una asesoría') + '</a></li>' +
         '<li><a class="link-arrow" href="mailto:info@vmlegal.com.co">info@vmlegal.com.co</a></li>' +
         (m.linkedin ? '<li><a class="link-arrow" href="' + esc(m.linkedin) + '" target="_blank" rel="noopener">LinkedIn ' + OUT + '</a></li>' : '') +
       '</ul>' +
@@ -359,7 +368,7 @@
 
   /* ---------------------------------------------------------- Configuración: cifra y aviso */
   function site() {
-    return fetch('data/sitio.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; })
+    return fetch(DATA + 'sitio.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; })
       .then(function (s) {
         var mark = $('markClients');
         if (mark && s.clientes) { mark.querySelector('b').textContent = s.clientes; mark.hidden = false; }
