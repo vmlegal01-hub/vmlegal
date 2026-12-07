@@ -1,0 +1,15 @@
+/* Ajustes propios de WordPress: formularios de Contact Form 7 con el diseño del sitio. */
+.s-form-wrap .wpcf7 { margin: 0; }
+.s-form-wrap .wpcf7-form { display: grid; gap: var(--sp-4); }
+.s-form-wrap .wpcf7-form > p { margin: 0; }
+.s-form-wrap .wpcf7-form-control-wrap { display: block; }
+.s-form-wrap input[type="text"], .s-form-wrap input[type="email"], .s-form-wrap input[type="tel"],
+.s-form-wrap select, .s-form-wrap textarea { width: 100%; }
+.s-form-wrap .wpcf7-not-valid-tip { margin-top: .35rem; font-size: var(--fs-xs); color: #b42318; }
+.s-form-wrap .wpcf7-not-valid { border-color: #b42318 !important; }
+.s-form-wrap .wpcf7-acceptance .wpcf7-list-item { margin: 0; }
+.s-form-wrap .check { display: flex; align-items: flex-start; gap: var(--sp-3); font-size: var(--fs-sm); }
+.s-form-wrap .wpcf7-response-output { margin: 0 !important; padding: var(--sp-3) var(--sp-4) !important; border-radius: var(--radius); font-size: var(--fs-sm); }
+.s-form-wrap .sent .wpcf7-response-output { border-color: #0e9f6e !important; background: #f0fdf4; }
+.s-form-wrap .wpcf7-spinner { margin: var(--sp-2) auto 0; display: block; }
+.s-form-wrap input[type="file"] { width: 100%; }
