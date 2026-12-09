@@ -23,15 +23,15 @@ S = re.S
 
 # Página → nombre en el panel, en el orden del menú.
 PAGINAS = {
-    'index': 'Inicio · Textos',
-    'valor-agregado': 'Sobre VM Legal · Textos',
-    'derecho-tributario': 'Áreas · Derecho tributario',
-    'derecho-corporativo': 'Áreas · Corporativo y societario',
-    'derecho-comercial': 'Áreas · Derecho comercial',
-    'derecho-cambiario': 'Áreas · Derecho cambiario',
-    'fusiones-y-adquisiciones': 'Áreas · Fusiones y adquisiciones',
-    'equipo': 'Equipo · Textos',
-    'novedades': 'Publicaciones · Textos',
+    'index': 'Inicio',
+    'valor-agregado': 'Sobre VM Legal',
+    'derecho-tributario': 'Área: Tributario',
+    'derecho-corporativo': 'Área: Corporativo',
+    'derecho-comercial': 'Área: Comercial',
+    'derecho-cambiario': 'Área: Cambiario',
+    'fusiones-y-adquisiciones': 'Área: Fusiones (M&A)',
+    'equipo': 'Equipo',
+    'novedades': 'Publicaciones',
     'contacto': 'Contacto',
     'trabaje-con-nosotros': 'Trabaje con nosotros',
 }
@@ -281,7 +281,7 @@ def extraer(bloque):
             vals.append(v if len(subs) > 1 else v[subs[0]])
         datos[campo], tipos[campo] = vals, ('lista', subs)
     # orden de aparición en la página
-    pos = {k: bloque.find('"%s"' % k) for k in datos}
+    pos = {k: re.search(r'data-(t|img|lista)="%s"' % k, bloque).start() for k in datos}
     orden = sorted(datos, key=lambda k: pos[k])
     return {k: datos[k] for k in orden}, tipos
 
@@ -302,7 +302,7 @@ def campo_yaml(nombre, tipo, sang):
             ayuda = " hint: '**Entre dobles asteriscos** = negrita.'," if nombre == 'puntos' else ''
             return s + p + "  field: { name: %s, label: '%s', widget: text,%s }" % (subs[0], item, ayuda)
         return s + p + "  summary: '{{fields.%s}}'\n%s  fields:\n" % (subs[0], p) + '\n'.join(
-            p + "    - { name: %s, label: '%s', widget: %s }" % (
+            p + "    - { name: %s, label: '%s', widget: %s, required: false }" % (
                 sb, sb.capitalize(), 'text' if sb == 'respuesta' else 'string') for sb in subs)
     if nombre.endswith('_titulo'):
         etq, w, ayuda = 'Título · ' + nombre[:-7].capitalize(), 'string', None
@@ -334,7 +334,7 @@ def bloque_config(pagina):
 
 
 def bloque_general():
-    out = ["  - name: textos-general", "    label: 'Datos de contacto y pie de página'",
+    out = ["  - name: textos-general", "    label: 'Teléfono, correo y pie'",
            "    editor: { preview: false }", "    files:"]
     for arch, (etq, campos) in GENERAL.items():
         out += ["      - name: %s" % arch, "        label: '%s'" % etq,

@@ -1,4 +1,7 @@
 {
+  "antetitulo": "Preguntas frecuentes",
+  "titulo": "Lo que más nos preguntan",
+  "texto": "Información general; cada caso requiere un análisis particular.",
   "preguntas": [
     {
       "pregunta": "¿Se debe registrar la inversión extranjera en Colombia?",
@@ -16,8 +19,5 @@
       "pregunta": "¿Qué es una cuenta de compensación?",
       "respuesta": "Es una cuenta en el exterior, registrada ante el Banco de la República, por la que un residente puede canalizar operaciones obligatorias. Implica deberes periódicos de reporte."
     }
-  ],
-  "antetitulo": "Preguntas frecuentes",
-  "titulo": "Lo que más nos preguntan",
-  "texto": "Información general; cada caso requiere un análisis particular."
+  ]
 }

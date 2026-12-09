@@ -1,4 +1,6 @@
 {
+  "antetitulo": "Servicios",
+  "titulo": "Cómo le ayudamos",
   "servicios": [
     "Planeación tributaria",
     "Cumplimiento y declaraciones",
@@ -6,7 +8,5 @@
     "Devoluciones y compensaciones",
     "Requerimientos y procesos DIAN",
     "Tributación territorial (ICA)"
-  ],
-  "antetitulo": "Servicios",
-  "titulo": "Cómo le ayudamos"
+  ]
 }

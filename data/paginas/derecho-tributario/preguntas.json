@@ -1,4 +1,7 @@
 {
+  "antetitulo": "Preguntas frecuentes",
+  "titulo": "Lo que más nos preguntan",
+  "texto": "Información general; cada caso requiere un análisis particular.",
   "preguntas": [
     {
       "pregunta": "¿Cuánto tiempo tiene la DIAN para revisar una declaración?",
@@ -16,8 +19,5 @@
       "pregunta": "¿Cómo se pide la devolución de un saldo a favor?",
       "respuesta": "Se radica la solicitud ante la DIAN con los soportes exigidos y dentro del término legal. Por regla general, la DIAN debe resolverla en 50 días hábiles (art. 855 del Estatuto Tributario), con plazos distintos en algunos casos."
     }
-  ],
-  "antetitulo": "Preguntas frecuentes",
-  "titulo": "Lo que más nos preguntan",
-  "texto": "Información general; cada caso requiere un análisis particular."
+  ]
 }

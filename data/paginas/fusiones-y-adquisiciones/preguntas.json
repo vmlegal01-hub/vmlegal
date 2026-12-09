@@ -1,4 +1,7 @@
 {
+  "antetitulo": "Preguntas frecuentes",
+  "titulo": "Lo que más nos preguntan",
+  "texto": "Información general; cada caso requiere un análisis particular.",
   "preguntas": [
     {
       "pregunta": "¿Qué es un due diligence legal?",
@@ -16,8 +19,5 @@
       "pregunta": "¿Qué diferencia hay entre comprar acciones y comprar activos?",
       "respuesta": "Al comprar acciones se adquiere la sociedad con todas sus contingencias. Al comprar activos se adquieren bienes específicos y, en principio, los pasivos solo pasan si se pactan, salvo excepciones legales. Cada vía tiene efectos tributarios distintos."
     }
-  ],
-  "antetitulo": "Preguntas frecuentes",
-  "titulo": "Lo que más nos preguntan",
-  "texto": "Información general; cada caso requiere un análisis particular."
+  ]
 }

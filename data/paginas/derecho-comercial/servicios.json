@@ -1,4 +1,6 @@
 {
+  "antetitulo": "Servicios",
+  "titulo": "Cómo le ayudamos",
   "servicios": [
     "Contratos comerciales",
     "Operaciones mercantiles",
@@ -6,7 +8,5 @@
     "Garantías mobiliarias",
     "Títulos valores",
     "Pago en plazos justos"
-  ],
-  "antetitulo": "Servicios",
-  "titulo": "Cómo le ayudamos"
+  ]
 }

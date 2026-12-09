@@ -1,4 +1,6 @@
 {
+  "antetitulo": "Servicios",
+  "titulo": "Cómo le ayudamos",
   "servicios": [
     "Constitución de sociedades",
     "Gobierno corporativo",
@@ -6,7 +8,5 @@
     "Reformas estatutarias",
     "SAGRILAFT y PTEE",
     "Liquidaciones"
-  ],
-  "antetitulo": "Servicios",
-  "titulo": "Cómo le ayudamos"
+  ]
 }

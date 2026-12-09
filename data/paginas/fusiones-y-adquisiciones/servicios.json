@@ -1,4 +1,6 @@
 {
+  "antetitulo": "Servicios",
+  "titulo": "Cómo le ayudamos",
   "servicios": [
     "Estructuración de la transacción",
     "Debida diligencia",
@@ -6,7 +8,5 @@
     "Valoración de contingencias",
     "Cierre e implementación",
     "Reorganización post-adquisición"
-  ],
-  "antetitulo": "Servicios",
-  "titulo": "Cómo le ayudamos"
+  ]
 }

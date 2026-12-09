@@ -1,4 +1,7 @@
 {
+  "antetitulo": "Preguntas frecuentes",
+  "titulo": "Lo que más nos preguntan",
+  "texto": "Información general; cada caso requiere un análisis particular.",
   "preguntas": [
     {
       "pregunta": "¿Cómo se constituye una SAS en Colombia?",
@@ -16,8 +19,5 @@
       "pregunta": "¿Qué requisitos tiene una reforma de estatutos?",
       "respuesta": "Debe aprobarla el órgano competente con la mayoría que exijan la ley y los estatutos, formalizarse por documento privado o escritura según el caso e inscribirse en la cámara de comercio. Algunas reformas requieren además autorización o aviso a la Superintendencia de Sociedades."
     }
-  ],
-  "antetitulo": "Preguntas frecuentes",
-  "titulo": "Lo que más nos preguntan",
-  "texto": "Información general; cada caso requiere un análisis particular."
+  ]
 }
