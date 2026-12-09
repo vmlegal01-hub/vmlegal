@@ -46,6 +46,7 @@ collections:
     format: json
     extension: json
     create: true
+    editor: { preview: false }
     delete: true
     identifier_field: titulo
     slug: '{{slug}}'
@@ -70,6 +71,7 @@ collections:
     format: json
     extension: json
     create: true
+    editor: { preview: false }
     delete: true
     identifier_field: titulo
     slug: '{{fields.fecha}}-{{slug}}'
@@ -101,6 +103,7 @@ collections:
     format: json
     extension: json
     create: true
+    editor: { preview: false }
     delete: true
     identifier_field: nombre
     slug: '{{slug}}'
@@ -169,6 +172,7 @@ collections:
     format: json
     extension: json
     create: true
+    editor: { preview: false }
     delete: true
     identifier_field: descripcion
     slug: '{{tipo}}-{{slug}}'
@@ -193,6 +197,7 @@ collections:
     format: json
     extension: json
     create: true
+    editor: { preview: false }
     delete: true
     identifier_field: titulo
     slug: '{{fields.orden}}-{{slug}}'
@@ -211,6 +216,7 @@ collections:
     format: json
     extension: json
     create: true
+    editor: { preview: false }
     delete: true
     identifier_field: nombre
     slug: '{{slug}}'
@@ -229,6 +235,7 @@ collections:
     format: json
     extension: json
     create: true
+    editor: { preview: false }
     delete: true
     identifier_field: autor
     slug: '{{slug}}'
@@ -245,6 +252,7 @@ collections:
     format: json
     extension: json
     create: true
+    editor: { preview: false }
     delete: true
     identifier_field: titulo
     slug: '{{fields.fecha}}-{{slug}}'
@@ -261,6 +269,7 @@ collections:
     format: json
     extension: json
     create: true
+    editor: { preview: false }
     delete: true
     identifier_field: titulo
     slug: '{{fields.anio}}-{{slug}}'
@@ -279,6 +288,7 @@ collections:
     format: json
     extension: json
     create: true
+    editor: { preview: false }
     delete: true
     identifier_field: nombre
     slug: '{{slug}}'
@@ -294,6 +304,7 @@ collections:
 
   - name: sitio
     label: Configuración del sitio
+    editor: { preview: false }
     files:
       - name: sitio
         label: Aviso emergente y cifras
