@@ -1,0 +1,15 @@
+{
+  "antetitulo": "Por área",
+  "titulo": "Nuestros equipos",
+  "texto": "Formados en las mejores universidades del país y del exterior, organizados por área de trabajo.",
+  "consultoria_foto": "assets/img/equipo/grupo-consultoria.jpg",
+  "consultoria_titulo": "Consultoría tributaria",
+  "litigio_foto": "assets/img/equipo/grupo-litigio.jpg",
+  "litigio_titulo": "Litigio",
+  "corporativo_foto": "assets/img/equipo/grupo-corporativa.jpg",
+  "corporativo_titulo": "Corporativo y societario",
+  "cambiario_foto": "assets/img/equipo/grupo-cambiaria.jpg",
+  "cambiario_titulo": "Derecho cambiario",
+  "administrativo_foto": "assets/img/equipo/grupo-administrativa.jpg",
+  "administrativo_titulo": "Área administrativa"
+}

@@ -130,8 +130,8 @@
       </ul>
       <div class="nav__foot">
         <a class="btn btn--primary btn--block" href="contacto.html">Agendar asesoría</a>
-        <p><a href="tel:+576044442346">+57 604 444 2346</a></p>
-        <p><a href="mailto:info@vmlegal.com.co">info@vmlegal.com.co</a></p>
+        <p><a href="tel:+576044442346" data-tel>+57 604 444 2346</a></p>
+        <p><a href="mailto:info@vmlegal.com.co" data-mail>info@vmlegal.com.co</a></p>
       </div>
     </nav>
 
@@ -155,52 +155,52 @@
 
 <main id="contenido">
 
-<section class="p-hero p-hero--split">
+<section class="p-hero p-hero--split" data-seg="encabezado" data-etiqueta="Encabezado">
   <div class="wrap p-hero__inner p-hero__grid">
     <div class="p-hero__text">
     <nav class="crumbs" aria-label="Ruta de navegación"><ol><li><a href="index.html">Inicio</a></li><li>Áreas de práctica</li><li aria-current="page">Derecho comercial</li></ol></nav>
-    <p class="eyebrow">Área de práctica</p>
-    <h1 class="p-hero__title">Derecho comercial<br>y contratos en Medellín</h1>
-    <p class="p-hero__lead">Contratos y operaciones que sostienen su negocio, negociados para protegerlo.</p>
+    <p class="eyebrow" data-t="antetitulo">Área de práctica</p>
+    <h1 class="p-hero__title" data-t="titulo">Derecho comercial<br>y contratos en Medellín</h1>
+    <p class="p-hero__lead" data-t="texto">Contratos y operaciones que sostienen su negocio, negociados para protegerlo.</p>
     <div class="s-hero__cta">
       <a class="btn btn--primary btn--xl" href="contacto.html">Agendar una asesoría</a>
     </div>
     </div>
-    <figure class="p-hero__photo"><img src="assets/img/equipo/grupo-corporativa.jpg" alt="Equipo corporativo y societario de VM Legal" width="1800" height="1201" fetchpriority="high"></figure>
+    <figure class="p-hero__photo"><img src="assets/img/equipo/grupo-corporativa.jpg" alt="Equipo corporativo y societario de VM Legal" width="1800" height="1201" fetchpriority="high" data-img="foto"></figure>
   </div>
 </section>
 
 <nav class="subnav" aria-label="En esta página"><div class="wrap subnav__inner"><span class="subnav__label">En esta página</span><ul><li><a href="#servicios">Servicios</a></li><li><a href="#propuesta">Propuesta de valor</a></li><li><a href="#areaTeamSection">Equipo</a></li><li><a href="#preguntas">Preguntas frecuentes</a></li><li><a href="#docsArea">Circulares</a></li></ul></div></nav>
 
-<section class="section" id="servicios">
+<section class="section" id="servicios" data-seg="servicios" data-etiqueta="Servicios">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Servicios</p>
-      <h2 class="section-title">Cómo le ayudamos</h2>
+      <p class="eyebrow" data-t="antetitulo">Servicios</p>
+      <h2 class="section-title" data-t="titulo">Cómo le ayudamos</h2>
     </div>
-    <ul class="services">
-      <li><h3>Contratos comerciales</h3></li>
-      <li><h3>Operaciones mercantiles</h3></li>
-      <li><h3>Distribución y agencia</h3></li>
-      <li><h3>Garantías mobiliarias</h3></li>
-      <li><h3>Títulos valores</h3></li>
-      <li><h3>Pago en plazos justos</h3></li>
+    <ul class="services" data-lista="servicios">
+      <li><h3 data-i="texto">Contratos comerciales</h3></li>
+      <li><h3 data-i="texto">Operaciones mercantiles</h3></li>
+      <li><h3 data-i="texto">Distribución y agencia</h3></li>
+      <li><h3 data-i="texto">Garantías mobiliarias</h3></li>
+      <li><h3 data-i="texto">Títulos valores</h3></li>
+      <li><h3 data-i="texto">Pago en plazos justos</h3></li>
     </ul>
   </div>
 </section>
 
-<section class="section" id="propuesta">
+<section class="section" id="propuesta" data-seg="propuesta" data-etiqueta="Propuesta de valor">
   <div class="wrap story">
-    <h2 class="section-title">Propuesta de valor</h2>
-    <div class="story__text"><p>Contratos pensados para ejecutarse bien y sin sorpresas fiscales.</p></div>
+    <h2 class="section-title" data-t="titulo">Propuesta de valor</h2>
+    <div class="story__text" data-t="texto" data-modo="parrafos"><p>Contratos pensados para ejecutarse bien y sin sorpresas fiscales.</p></div>
   </div>
 </section>
 
-<section class="section" id="areaTeamSection" hidden>
+<section class="section" id="areaTeamSection" hidden data-seg="areaTeamSection" data-etiqueta="Equipo del área">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Equipo del área</p>
-      <h2 class="section-title">Quiénes lo asesoran</h2>
+      <p class="eyebrow" data-t="antetitulo">Equipo del área</p>
+      <h2 class="section-title" data-t="titulo">Quiénes lo asesoran</h2>
     </div>
     <ul class="people people--compact" id="areaTeam" data-practica="comercial"></ul>
     <ul class="contact-strip">
@@ -211,40 +211,40 @@
   </div>
 </section>
 
-<section class="section" id="preguntas">
+<section class="section" id="preguntas" data-seg="preguntas" data-etiqueta="Preguntas frecuentes">
   <div class="wrap faq">
     <div class="sec-head">
-      <p class="eyebrow">Preguntas frecuentes</p>
-      <h2 class="section-title">Lo que más nos preguntan</h2>
-      <p class="section-lead">Información general; cada caso requiere un análisis particular.</p>
+      <p class="eyebrow" data-t="antetitulo">Preguntas frecuentes</p>
+      <h2 class="section-title" data-t="titulo">Lo que más nos preguntan</h2>
+      <p class="section-lead" data-t="texto">Información general; cada caso requiere un análisis particular.</p>
     </div>
-    <div class="faq__list">
+    <div class="faq__list" data-lista="preguntas">
       <details class="faq__item">
-        <summary><h3>¿Qué diferencia hay entre agencia comercial y distribución?</h3><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-        <p>En la agencia comercial (art. 1317 y siguientes del Código de Comercio) el agente promueve los negocios del empresario por cuenta de este. En la distribución, el distribuidor compra y revende por cuenta propia. La calificación depende de cómo se ejecuta realmente la relación, no solo del nombre del contrato.</p>
+        <summary><h3 data-i="pregunta">¿Qué diferencia hay entre agencia comercial y distribución?</h3><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p data-i="respuesta">En la agencia comercial (art. 1317 y siguientes del Código de Comercio) el agente promueve los negocios del empresario por cuenta de este. En la distribución, el distribuidor compra y revende por cuenta propia. La calificación depende de cómo se ejecuta realmente la relación, no solo del nombre del contrato.</p>
       </details>
       <details class="faq__item">
-        <summary><h3>¿Qué es la cesantía comercial?</h3><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-        <p>Es la prestación que el artículo 1324 del Código de Comercio reconoce al agente comercial al terminar el contrato: una doceava parte del promedio de la comisión, regalía o utilidad de los últimos tres años, por cada año de vigencia.</p>
+        <summary><h3 data-i="pregunta">¿Qué es la cesantía comercial?</h3><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p data-i="respuesta">Es la prestación que el artículo 1324 del Código de Comercio reconoce al agente comercial al terminar el contrato: una doceava parte del promedio de la comisión, regalía o utilidad de los últimos tres años, por cada año de vigencia.</p>
       </details>
       <details class="faq__item">
-        <summary><h3>¿Qué es una garantía mobiliaria?</h3><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-        <p>Es una garantía sobre bienes muebles, como inventarios, cuentas por cobrar o maquinaria, regulada por la Ley 1676 de 2013. Por regla general se hace oponible frente a terceros con su inscripción en el Registro de Garantías Mobiliarias.</p>
+        <summary><h3 data-i="pregunta">¿Qué es una garantía mobiliaria?</h3><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p data-i="respuesta">Es una garantía sobre bienes muebles, como inventarios, cuentas por cobrar o maquinaria, regulada por la Ley 1676 de 2013. Por regla general se hace oponible frente a terceros con su inscripción en el Registro de Garantías Mobiliarias.</p>
       </details>
       <details class="faq__item">
-        <summary><h3>¿Un contrato comercial debe constar por escrito?</h3><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-        <p>Muchos contratos comerciales son consensuales y existen sin documento escrito, aunque algunos exigen solemnidades. Ponerlo por escrito facilita probar lo pactado y reduce las disputas.</p>
+        <summary><h3 data-i="pregunta">¿Un contrato comercial debe constar por escrito?</h3><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p data-i="respuesta">Muchos contratos comerciales son consensuales y existen sin documento escrito, aunque algunos exigen solemnidades. Ponerlo por escrito facilita probar lo pactado y reduce las disputas.</p>
       </details>
     </div>
   </div>
 </section>
 
-<section class="section section--mist" id="docsArea" hidden>
+<section class="section section--mist" id="docsArea" hidden data-seg="docsArea" data-etiqueta="Circulares relacionadas">
   <div class="wrap">
     <div class="sec-head sec-head--row">
       <div>
-        <p class="eyebrow">Documentos</p>
-        <h2 class="section-title">Circulares relacionadas</h2>
+        <p class="eyebrow" data-t="antetitulo">Documentos</p>
+        <h2 class="section-title" data-t="titulo">Circulares relacionadas</h2>
       </div>
       <a class="link-arrow" href="novedades.html">Ver el archivo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
@@ -259,11 +259,11 @@
   </div>
 </section>
 
-<section class="cta-band">
+<section class="cta-band" data-seg="cierre" data-etiqueta="Llamado final">
   <div class="wrap cta-band__inner">
     <div>
-      <h2>¿Hablamos de su caso?</h2>
-      <p>Un socio revisa cada solicitud. Respondemos dentro del siguiente día hábil.</p>
+      <h2 data-t="titulo">¿Hablamos de su caso?</h2>
+      <p data-t="texto">Un socio revisa cada solicitud. Respondemos dentro del siguiente día hábil.</p>
     </div>
     <a class="btn btn--light btn--xl" href="contacto.html">Escríbanos</a>
   </div>
@@ -302,10 +302,10 @@
     <div class="site-footer__nav">
       <h2>Contacto</h2>
       <ul>
-        <li><a href="tel:+576044442346">+57 604 444 2346</a></li>
-        <li><a href="mailto:info@vmlegal.com.co">info@vmlegal.com.co</a></li>
-        <li>Cra 43 A # 16 A sur 38, Of. 1205</li>
-        <li>Edificio Danzas · Medellín</li>
+        <li><a href="tel:+576044442346" data-tel>+57 604 444 2346</a></li>
+        <li><a href="mailto:info@vmlegal.com.co" data-mail>info@vmlegal.com.co</a></li>
+        <li data-t="@pie.direccion_1">Cra 43 A # 16 A sur 38, Of. 1205</li>
+        <li data-t="@pie.direccion_2">Edificio Danzas · Medellín</li>
       </ul>
     </div>
   </div>
@@ -316,7 +316,7 @@
   </div>
 
   <div class="wrap site-footer__bottom">
-    <p>© 2026 VM Legal S.A.S. Todos los derechos reservados.</p>
+    <p data-t="@pie.copyright">© 2026 VM Legal S.A.S. Todos los derechos reservados.</p>
     <p><a href="admin/">Ingreso al panel</a></p>
     <ul class="site-footer__legal"><li><a href="politica-de-datos.html">Política de datos</a></li><li><a href="politica-de-privacidad.html">Política de privacidad</a></li><li><a href="politica-de-cookies.html">Política de cookies</a></li><li><a href="terminos-de-uso.html">Términos de uso</a></li></ul>
   </div>

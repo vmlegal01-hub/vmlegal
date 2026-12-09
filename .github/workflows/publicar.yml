@@ -25,6 +25,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/unir_datos.py
+      - name: Escribir en las páginas los textos del panel
+        run: python3 scripts/textos.py hornear
       - name: Armar el sitio sin archivos internos
         run: |
           mkdir _site

@@ -1,0 +1,23 @@
+{
+  "preguntas": [
+    {
+      "pregunta": "¿Qué es un due diligence legal?",
+      "respuesta": "Es la revisión de la situación jurídica de una empresa antes de una transacción: sociedad, contratos, impuestos, asuntos laborales, litigios y cumplimiento. Busca identificar riesgos que se reflejan en el precio, las garantías o las condiciones del contrato."
+    },
+    {
+      "pregunta": "¿Qué requisitos tiene una fusión de sociedades en Colombia?",
+      "respuesta": "Requiere un compromiso de fusión aprobado por los máximos órganos sociales, la publicación de un aviso y el respeto del derecho de oposición de los acreedores (art. 172 y siguientes del Código de Comercio). Luego se formaliza e inscribe; en ciertos casos se necesita autorización de la Superintendencia de Sociedades."
+    },
+    {
+      "pregunta": "¿Cuándo se debe informar una integración a la SIC?",
+      "respuesta": "Las integraciones entre empresas que superan los umbrales de ingresos o activos que fija la Superintendencia de Industria y Comercio (Ley 1340 de 2009) requieren aviso o autorización previa. Los umbrales se actualizan periódicamente."
+    },
+    {
+      "pregunta": "¿Qué diferencia hay entre comprar acciones y comprar activos?",
+      "respuesta": "Al comprar acciones se adquiere la sociedad con todas sus contingencias. Al comprar activos se adquieren bienes específicos y, en principio, los pasivos solo pasan si se pactan, salvo excepciones legales. Cada vía tiene efectos tributarios distintos."
+    }
+  ],
+  "antetitulo": "Preguntas frecuentes",
+  "titulo": "Lo que más nos preguntan",
+  "texto": "Información general; cada caso requiere un análisis particular."
+}

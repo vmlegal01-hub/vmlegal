@@ -10,7 +10,7 @@ import glob, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
 
-for folder in sorted(d for d in glob.glob(os.path.join(DATA, '*')) if os.path.isdir(d)):
+for folder in sorted(d for d in glob.glob(os.path.join(DATA, '*')) if os.path.isdir(d) and not d.endswith('paginas')):
     items = []
     for f in sorted(glob.glob(os.path.join(folder, '*.json'))):
         # Un archivo dañado no debe frenar la publicación de todo lo demás.

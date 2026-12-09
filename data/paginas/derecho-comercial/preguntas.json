@@ -1,0 +1,23 @@
+{
+  "preguntas": [
+    {
+      "pregunta": "¿Qué diferencia hay entre agencia comercial y distribución?",
+      "respuesta": "En la agencia comercial (art. 1317 y siguientes del Código de Comercio) el agente promueve los negocios del empresario por cuenta de este. En la distribución, el distribuidor compra y revende por cuenta propia. La calificación depende de cómo se ejecuta realmente la relación, no solo del nombre del contrato."
+    },
+    {
+      "pregunta": "¿Qué es la cesantía comercial?",
+      "respuesta": "Es la prestación que el artículo 1324 del Código de Comercio reconoce al agente comercial al terminar el contrato: una doceava parte del promedio de la comisión, regalía o utilidad de los últimos tres años, por cada año de vigencia."
+    },
+    {
+      "pregunta": "¿Qué es una garantía mobiliaria?",
+      "respuesta": "Es una garantía sobre bienes muebles, como inventarios, cuentas por cobrar o maquinaria, regulada por la Ley 1676 de 2013. Por regla general se hace oponible frente a terceros con su inscripción en el Registro de Garantías Mobiliarias."
+    },
+    {
+      "pregunta": "¿Un contrato comercial debe constar por escrito?",
+      "respuesta": "Muchos contratos comerciales son consensuales y existen sin documento escrito, aunque algunos exigen solemnidades. Ponerlo por escrito facilita probar lo pactado y reduce las disputas."
+    }
+  ],
+  "antetitulo": "Preguntas frecuentes",
+  "titulo": "Lo que más nos preguntan",
+  "texto": "Información general; cada caso requiere un análisis particular."
+}

@@ -75,8 +75,8 @@
       </ul>
       <div class="nav__foot">
         <a class="btn btn--primary btn--block" href="contacto.html">Agendar asesoría</a>
-        <p><a href="tel:+576044442346">+57 604 444 2346</a></p>
-        <p><a href="mailto:info@vmlegal.com.co">info@vmlegal.com.co</a></p>
+        <p><a href="tel:+576044442346" data-tel>+57 604 444 2346</a></p>
+        <p><a href="mailto:info@vmlegal.com.co" data-mail>info@vmlegal.com.co</a></p>
       </div>
     </nav>
 
@@ -100,16 +100,16 @@
 
 <main id="contenido">
 
-<section class="p-hero">
+<section class="p-hero" data-seg="encabezado" data-etiqueta="Encabezado">
   <div class="wrap p-hero__inner">
     <nav class="crumbs" aria-label="Ruta de navegación"><ol><li><a href="index.html">Inicio</a></li><li aria-current="page">Contacto</li></ol></nav>
-    <p class="eyebrow">Contacto</p>
-    <h1 class="p-hero__title">Hablemos de su<br>próximo paso</h1>
-    <p class="p-hero__lead">Un socio revisa cada solicitud. Respondemos dentro del siguiente día hábil.</p>
+    <p class="eyebrow" data-t="antetitulo">Contacto</p>
+    <h1 class="p-hero__title" data-t="titulo">Hablemos de su<br>próximo paso</h1>
+    <p class="p-hero__lead" data-t="texto">Un socio revisa cada solicitud. Respondemos dentro del siguiente día hábil.</p>
   </div>
 </section>
 
-<section class="section section--tight">
+<section class="section section--tight" data-seg="formulario" data-etiqueta="Formulario">
   <div class="wrap s-contact">
     <div class="s-contact__info reveal">
       <ul class="s-contact__list">
@@ -119,7 +119,7 @@
           </span>
           <div>
             <h3>Oficina</h3>
-            <p>Cra 43 A # 16 A sur 38, Oficina 1205<br>Edificio Danzas · Medellín, Colombia</p>
+            <p data-t="@contacto.direccion">Cra 43 A # 16 A sur 38, Oficina 1205<br>Edificio Danzas · Medellín, Colombia</p>
           </div>
         </li>
         <li>
@@ -128,7 +128,7 @@
           </span>
           <div>
             <h3>Teléfono</h3>
-            <p><a href="tel:+576044442346">+57 604 444 2346</a></p>
+            <p><a href="tel:+576044442346" data-tel>+57 604 444 2346</a></p>
           </div>
         </li>
         <li>
@@ -137,7 +137,7 @@
           </span>
           <div>
             <h3>Correo</h3>
-            <p><a href="mailto:info@vmlegal.com.co">info@vmlegal.com.co</a></p>
+            <p><a href="mailto:info@vmlegal.com.co" data-mail>info@vmlegal.com.co</a></p>
           </div>
         </li>
         <li>
@@ -146,14 +146,14 @@
           </span>
           <div>
             <h3>Horario</h3>
-            <p>Lunes a jueves · 7:30 a. m. – 5:30 p. m.<br>Viernes · 7:30 a. m. – 2:30 p. m.</p>
+            <p data-t="@contacto.horario">Lunes a jueves · 7:30 a. m. – 5:30 p. m.<br>Viernes · 7:30 a. m. – 2:30 p. m.</p>
           </div>
         </li>
       </ul>
     </div>
     <form class="s-form reveal" id="contactForm" data-form="contacto" novalidate>
-      <h3 class="s-form__title">Solicitar una asesoría</h3>
-      <p class="s-form__direct">También puede escribirnos a <a href="mailto:info@vmlegal.com.co">info@vmlegal.com.co</a> o llamarnos al <a href="tel:+576044442346">+57 604 444 2346</a>.</p>
+      <h3 class="s-form__title" data-t="titulo_formulario">Solicitar una asesoría</h3>
+      <p class="s-form__direct">También puede escribirnos a <a href="mailto:info@vmlegal.com.co" data-mail>info@vmlegal.com.co</a> o llamarnos al <a href="tel:+576044442346" data-tel>+57 604 444 2346</a>.</p>
 
       <div class="field">
         <label for="f-nombre">Nombre completo <span aria-hidden="true">*</span></label>
@@ -213,7 +213,7 @@
       <button class="btn btn--primary btn--block" type="submit" data-i18n-skip>Abrir correo y enviar</button>
 
       <p class="s-form__ok" id="formOk" data-ok role="status" hidden>
-        Se abrió su programa de correo con el mensaje listo. Revíselo y presione <b>Enviar</b>. Si no se abrió, escríbanos a <a href="mailto:info@vmlegal.com.co">info@vmlegal.com.co</a> o llámenos al <a href="tel:+576044442346">+57 604 444 2346</a>.
+        Se abrió su programa de correo con el mensaje listo. Revíselo y presione <b>Enviar</b>. Si no se abrió, escríbanos a <a href="mailto:info@vmlegal.com.co" data-mail>info@vmlegal.com.co</a> o llámenos al <a href="tel:+576044442346" data-tel>+57 604 444 2346</a>.
       </p>
           </form>
   </div>
@@ -258,10 +258,10 @@
     <div class="site-footer__nav">
       <h2>Contacto</h2>
       <ul>
-        <li><a href="tel:+576044442346">+57 604 444 2346</a></li>
-        <li><a href="mailto:info@vmlegal.com.co">info@vmlegal.com.co</a></li>
-        <li>Cra 43 A # 16 A sur 38, Of. 1205</li>
-        <li>Edificio Danzas · Medellín</li>
+        <li><a href="tel:+576044442346" data-tel>+57 604 444 2346</a></li>
+        <li><a href="mailto:info@vmlegal.com.co" data-mail>info@vmlegal.com.co</a></li>
+        <li data-t="@pie.direccion_1">Cra 43 A # 16 A sur 38, Of. 1205</li>
+        <li data-t="@pie.direccion_2">Edificio Danzas · Medellín</li>
       </ul>
     </div>
   </div>
@@ -272,7 +272,7 @@
   </div>
 
   <div class="wrap site-footer__bottom">
-    <p>© 2026 VM Legal S.A.S. Todos los derechos reservados.</p>
+    <p data-t="@pie.copyright">© 2026 VM Legal S.A.S. Todos los derechos reservados.</p>
     <p><a href="admin/">Ingreso al panel</a></p>
     <ul class="site-footer__legal"><li><a href="politica-de-datos.html">Política de datos</a></li><li><a href="politica-de-privacidad.html">Política de privacidad</a></li><li><a href="politica-de-cookies.html">Política de cookies</a></li><li><a href="terminos-de-uso.html">Términos de uso</a></li></ul>
   </div>

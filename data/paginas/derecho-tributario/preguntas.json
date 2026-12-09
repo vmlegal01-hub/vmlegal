@@ -1,0 +1,23 @@
+{
+  "preguntas": [
+    {
+      "pregunta": "¿Cuánto tiempo tiene la DIAN para revisar una declaración?",
+      "respuesta": "Por regla general, una declaración tributaria queda en firme a los tres años desde el vencimiento del plazo para declarar, o desde su presentación si fue extemporánea (art. 714 del Estatuto Tributario). Hay plazos especiales, por ejemplo para declaraciones con pérdidas fiscales o sujetas a precios de transferencia."
+    },
+    {
+      "pregunta": "¿Qué hago si recibo un requerimiento de la DIAN?",
+      "respuesta": "El requerimiento pide información o propone modificar una declaración, y debe responderse dentro del plazo que fija la norma. Una respuesta oportuna y bien sustentada es la oportunidad de controvertir la posición de la DIAN antes de una liquidación oficial."
+    },
+    {
+      "pregunta": "¿Quién está obligado al régimen de precios de transferencia?",
+      "respuesta": "Los contribuyentes del impuesto de renta con operaciones con vinculados del exterior, con vinculados en zona franca o con jurisdicciones no cooperantes. La declaración informativa y la documentación comprobatoria dependen de umbrales de patrimonio, ingresos y monto de operaciones expresados en UVT."
+    },
+    {
+      "pregunta": "¿Cómo se pide la devolución de un saldo a favor?",
+      "respuesta": "Se radica la solicitud ante la DIAN con los soportes exigidos y dentro del término legal. Por regla general, la DIAN debe resolverla en 50 días hábiles (art. 855 del Estatuto Tributario), con plazos distintos en algunos casos."
+    }
+  ],
+  "antetitulo": "Preguntas frecuentes",
+  "titulo": "Lo que más nos preguntan",
+  "texto": "Información general; cada caso requiere un análisis particular."
+}

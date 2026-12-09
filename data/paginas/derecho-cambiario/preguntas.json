@@ -1,0 +1,23 @@
+{
+  "preguntas": [
+    {
+      "pregunta": "¿Se debe registrar la inversión extranjera en Colombia?",
+      "respuesta": "Sí. El régimen de inversiones internacionales (Decreto 119 de 2017 y la regulación del Banco de la República) exige registrar la inversión extranjera ante el Banco de la República. El registro permite, entre otros, remitir utilidades y repatriar la inversión."
+    },
+    {
+      "pregunta": "¿Quién vigila el régimen cambiario?",
+      "respuesta": "La Junta Directiva del Banco de la República dicta la regulación. La DIAN controla y sanciona en general las infracciones cambiarias, y la Superintendencia de Sociedades lo hace en ciertos asuntos de inversión."
+    },
+    {
+      "pregunta": "¿Cómo funciona el endeudamiento externo?",
+      "respuesta": "Los créditos en moneda extranjera entre residentes y no residentes son operaciones de obligatoria canalización: deben informarse y canalizarse por el mercado cambiario, a través de intermediarios autorizados o cuentas de compensación."
+    },
+    {
+      "pregunta": "¿Qué es una cuenta de compensación?",
+      "respuesta": "Es una cuenta en el exterior, registrada ante el Banco de la República, por la que un residente puede canalizar operaciones obligatorias. Implica deberes periódicos de reporte."
+    }
+  ],
+  "antetitulo": "Preguntas frecuentes",
+  "titulo": "Lo que más nos preguntan",
+  "texto": "Información general; cada caso requiere un análisis particular."
+}

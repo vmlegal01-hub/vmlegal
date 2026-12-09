@@ -75,8 +75,8 @@
       </ul>
       <div class="nav__foot">
         <a class="btn btn--primary btn--block" href="contacto.html">Agendar asesoría</a>
-        <p><a href="tel:+576044442346">+57 604 444 2346</a></p>
-        <p><a href="mailto:info@vmlegal.com.co">info@vmlegal.com.co</a></p>
+        <p><a href="tel:+576044442346" data-tel>+57 604 444 2346</a></p>
+        <p><a href="mailto:info@vmlegal.com.co" data-mail>info@vmlegal.com.co</a></p>
       </div>
     </nav>
 
@@ -100,70 +100,70 @@
 
 <main id="contenido">
 
-<section class="p-hero p-hero--split">
+<section class="p-hero p-hero--split" data-seg="encabezado" data-etiqueta="Encabezado">
   <div class="wrap p-hero__inner p-hero__grid">
     <div class="p-hero__text">
     <nav class="crumbs" aria-label="Ruta de navegación"><ol><li><a href="index.html">Inicio</a></li><li aria-current="page">Equipo</li></ol></nav>
-    <p class="eyebrow">Equipo</p>
-    <h1 class="p-hero__title">Un equipo interdisciplinario,<br>cercano y experto</h1>
-    <p class="p-hero__lead">Liderado por sus socias fundadoras, con formación nacional e internacional.</p>
+    <p class="eyebrow" data-t="antetitulo">Equipo</p>
+    <h1 class="p-hero__title" data-t="titulo">Un equipo interdisciplinario,<br>cercano y experto</h1>
+    <p class="p-hero__lead" data-t="texto">Liderado por sus socias fundadoras, con formación nacional e internacional.</p>
     </div>
-    <figure class="p-hero__photo"><img src="assets/img/equipo/equipo-completo.jpg" alt="Equipo completo de VM Legal en su oficina de Medellín" width="1800" height="1201" fetchpriority="high"></figure>
+    <figure class="p-hero__photo"><img src="assets/img/equipo/equipo-completo.jpg" alt="Equipo completo de VM Legal en su oficina de Medellín" width="1800" height="1201" fetchpriority="high" data-img="foto"></figure>
   </div>
 </section>
 
 <nav class="subnav" aria-label="En esta página"><div class="wrap subnav__inner"><span class="subnav__label">En esta página</span><ul><li><a href="#socias">Socias fundadoras</a></li><li><a href="#consultoria">Consultoría tributaria</a></li><li><a href="#litigio">Litigio</a></li><li><a href="#corporativo">Corporativo</a></li><li><a href="#cambiario">Cambiario</a></li><li><a href="#administrativo">Administrativo</a></li></ul></div></nav>
 
-<section class="section" id="socias">
+<section class="section" id="socias" data-seg="socias" data-etiqueta="Socias fundadoras">
   <div class="wrap">
     <div class="reveal sec-head">
-      <p class="eyebrow">Socias fundadoras</p>
-      <h2 class="section-title">Quienes dirigen la firma</h2>
+      <p class="eyebrow" data-t="antetitulo">Socias fundadoras</p>
+      <h2 class="section-title" data-t="titulo">Quienes dirigen la firma</h2>
     </div>
     <ul class="partners reveal" id="partnersGrid"></ul>
   </div>
 </section>
 
-<section class="section section--mist" id="teamSection">
+<section class="section section--mist" id="teamSection" data-seg="teamSection" data-etiqueta="Nuestros equipos (por área)">
   <div class="wrap">
     <div class="reveal sec-head">
-      <p class="eyebrow">Por área</p>
-      <h2 class="section-title">Nuestros equipos</h2>
-      <p class="section-lead">Formados en las mejores universidades del país y del exterior, organizados por área de trabajo.</p>
+      <p class="eyebrow" data-t="antetitulo">Por área</p>
+      <h2 class="section-title" data-t="titulo">Nuestros equipos</h2>
+      <p class="section-lead" data-t="texto">Formados en las mejores universidades del país y del exterior, organizados por área de trabajo.</p>
     </div>
     <div class="team-area" id="consultoria" hidden>
-      <figure class="team-area__photo"><img src="assets/img/equipo/grupo-consultoria.jpg" alt="Equipo de consultoría tributaria de VM Legal" width="1800" height="1201" loading="lazy"></figure>
-      <h3 class="team-area__title">Consultoría tributaria</h3>
+      <figure class="team-area__photo"><img src="assets/img/equipo/grupo-consultoria.jpg" alt="Equipo de consultoría tributaria de VM Legal" width="1800" height="1201" loading="lazy" data-img="consultoria_foto"></figure>
+      <h3 class="team-area__title" data-t="consultoria_titulo">Consultoría tributaria</h3>
       <ul class="people" id="team-consultoria"></ul>
     </div>
     <div class="team-area" id="litigio" hidden>
-      <figure class="team-area__photo"><img src="assets/img/equipo/grupo-litigio.jpg" alt="Equipo de litigio de VM Legal" width="1800" height="1201" loading="lazy"></figure>
-      <h3 class="team-area__title">Litigio</h3>
+      <figure class="team-area__photo"><img src="assets/img/equipo/grupo-litigio.jpg" alt="Equipo de litigio de VM Legal" width="1800" height="1201" loading="lazy" data-img="litigio_foto"></figure>
+      <h3 class="team-area__title" data-t="litigio_titulo">Litigio</h3>
       <ul class="people" id="team-litigio"></ul>
     </div>
     <div class="team-area" id="corporativo" hidden>
-      <figure class="team-area__photo"><img src="assets/img/equipo/grupo-corporativa.jpg" alt="Equipo de corporativo y societario de VM Legal" width="1800" height="1201" loading="lazy"></figure>
-      <h3 class="team-area__title">Corporativo y societario</h3>
+      <figure class="team-area__photo"><img src="assets/img/equipo/grupo-corporativa.jpg" alt="Equipo de corporativo y societario de VM Legal" width="1800" height="1201" loading="lazy" data-img="corporativo_foto"></figure>
+      <h3 class="team-area__title" data-t="corporativo_titulo">Corporativo y societario</h3>
       <ul class="people" id="team-corporativo"></ul>
     </div>
     <div class="team-area" id="cambiario" hidden>
-      <figure class="team-area__photo"><img src="assets/img/equipo/grupo-cambiaria.jpg" alt="Equipo de derecho cambiario de VM Legal" width="1800" height="1201" loading="lazy"></figure>
-      <h3 class="team-area__title">Derecho cambiario</h3>
+      <figure class="team-area__photo"><img src="assets/img/equipo/grupo-cambiaria.jpg" alt="Equipo de derecho cambiario de VM Legal" width="1800" height="1201" loading="lazy" data-img="cambiario_foto"></figure>
+      <h3 class="team-area__title" data-t="cambiario_titulo">Derecho cambiario</h3>
       <ul class="people" id="team-cambiario"></ul>
     </div>
     <div class="team-area" id="administrativo" hidden>
-      <figure class="team-area__photo"><img src="assets/img/equipo/grupo-administrativa.jpg" alt="Equipo de área administrativa de VM Legal" width="1800" height="1201" loading="lazy"></figure>
-      <h3 class="team-area__title">Área administrativa</h3>
+      <figure class="team-area__photo"><img src="assets/img/equipo/grupo-administrativa.jpg" alt="Equipo de área administrativa de VM Legal" width="1800" height="1201" loading="lazy" data-img="administrativo_foto"></figure>
+      <h3 class="team-area__title" data-t="administrativo_titulo">Área administrativa</h3>
       <ul class="people" id="team-administrativo"></ul>
     </div>
   </div>
 </section>
 
-<section class="cta-band">
+<section class="cta-band" data-seg="cierre" data-etiqueta="Llamado final">
   <div class="wrap cta-band__inner reveal">
     <div>
-      <h2>¿Quiere unirse al equipo?</h2>
-      <p>Envíenos su hoja de vida y cuéntenos en qué área le gustaría trabajar.</p>
+      <h2 data-t="titulo">¿Quiere unirse al equipo?</h2>
+      <p data-t="texto">Envíenos su hoja de vida y cuéntenos en qué área le gustaría trabajar.</p>
     </div>
     <a class="btn btn--light btn--xl" href="trabaje-con-nosotros.html">Enviar hoja de vida</a>
   </div>
@@ -202,10 +202,10 @@
     <div class="site-footer__nav">
       <h2>Contacto</h2>
       <ul>
-        <li><a href="tel:+576044442346">+57 604 444 2346</a></li>
-        <li><a href="mailto:info@vmlegal.com.co">info@vmlegal.com.co</a></li>
-        <li>Cra 43 A # 16 A sur 38, Of. 1205</li>
-        <li>Edificio Danzas · Medellín</li>
+        <li><a href="tel:+576044442346" data-tel>+57 604 444 2346</a></li>
+        <li><a href="mailto:info@vmlegal.com.co" data-mail>info@vmlegal.com.co</a></li>
+        <li data-t="@pie.direccion_1">Cra 43 A # 16 A sur 38, Of. 1205</li>
+        <li data-t="@pie.direccion_2">Edificio Danzas · Medellín</li>
       </ul>
     </div>
   </div>
@@ -216,7 +216,7 @@
   </div>
 
   <div class="wrap site-footer__bottom">
-    <p>© 2026 VM Legal S.A.S. Todos los derechos reservados.</p>
+    <p data-t="@pie.copyright">© 2026 VM Legal S.A.S. Todos los derechos reservados.</p>
     <p><a href="admin/">Ingreso al panel</a></p>
     <ul class="site-footer__legal"><li><a href="politica-de-datos.html">Política de datos</a></li><li><a href="politica-de-privacidad.html">Política de privacidad</a></li><li><a href="politica-de-cookies.html">Política de cookies</a></li><li><a href="terminos-de-uso.html">Términos de uso</a></li></ul>
   </div>

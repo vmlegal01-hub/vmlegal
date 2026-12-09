@@ -39,8 +39,59 @@ media_libraries:
 # Cada documento y cada miembro es un archivo propio: «Nuevo» siempre crea uno
 # aparte y editar uno no puede pisar a otro. scripts/unir_datos.py los une al publicar.
 collections:
+
+  # >>> textos:index
+  - name: textos-index
+    label: 'Inicio · Textos'
+    label_singular: Sección
+    editor: { preview: false }
+    files:
+      - name: clientsSection
+        label: 'Clientes'
+        file: data/paginas/index/clientsSection.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+      - name: frase-de-la-firma
+        label: 'Frase de la firma'
+        file: data/paginas/index/frase-de-la-firma.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - name: puntos
+            label: 'Puntos'
+            label_singular: 'Punto'
+            widget: list
+            required: false
+            field: { name: texto, label: 'Punto', widget: text, hint: '**Entre dobles asteriscos** = negrita.', }
+      - name: equipo
+        label: 'Equipo'
+        file: data/paginas/index/equipo.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+      - name: awardsSection
+        label: 'Afiliaciones y reconocimientos'
+        file: data/paginas/index/awardsSection.json
+        fields:
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+      - name: novedades
+        label: 'Lo más reciente'
+        file: data/paginas/index/novedades.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+      - name: cierre
+        label: 'Llamado final'
+        file: data/paginas/index/cierre.json
+        fields:
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+  # <<< textos:index
+
   - name: portada
-    label: Portada (la primera es el hero; las demás, tarjetas debajo)
+    label: 'Inicio · Hero y tarjetas (la primera es el hero)'
     label_singular: Elemento
     folder: data/portada
     format: json
@@ -64,10 +115,199 @@ collections:
       - { name: orden, label: Orden, widget: number, value_type: int, default: 100 }
       - { name: activo, label: Mostrar, widget: boolean, default: true }
 
-  - name: documentos
-    label: Publicaciones (circulares)
-    label_singular: Circular
-    folder: data/documentos
+  - name: reconocimientos
+    label: 'Inicio · Afiliaciones y reconocimientos'
+    label_singular: Reconocimiento o afiliación
+    folder: data/reconocimientos
+    format: json
+    extension: json
+    create: true
+    editor: { preview: false }
+    delete: true
+    identifier_field: nombre
+    slug: '{{slug}}'
+    media_folder: /uploads/reconocimientos
+    public_folder: /uploads/reconocimientos
+    fields:
+      - { name: nombre, label: Nombre, widget: string }
+      - { name: logo, label: Logo, widget: image, required: false }
+      - { name: anio, label: Año o edición, widget: string, required: false, hint: 'Ej.: Latin America 2026' }
+      - { name: distincion, label: Distinción o tipo, widget: string, required: false, hint: 'Ej.: Firma recomendada en Tax · Afiliados' }
+      - { name: enlace, label: Enlace, widget: string, required: false }
+      - { name: orden, label: Orden, widget: number, value_type: int, default: 100 }
+
+  - divider: true
+
+  # >>> textos:valor-agregado
+  - name: textos-valor-agregado
+    label: 'Sobre VM Legal · Textos'
+    label_singular: Sección
+    editor: { preview: false }
+    files:
+      - name: encabezado
+        label: 'Encabezado'
+        file: data/paginas/valor-agregado/encabezado.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+          - { name: foto, label: 'Foto', widget: image, required: false, media_folder: /uploads/paginas, public_folder: /uploads/paginas }
+      - name: diferencia
+        label: 'Qué nos diferencia'
+        file: data/paginas/valor-agregado/diferencia.json
+        fields:
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false, hint: 'Deje una línea en blanco entre párrafos.' }
+      - name: valor
+        label: 'Nuestro valor agregado'
+        file: data/paginas/valor-agregado/valor.json
+        fields:
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false, hint: 'Deje una línea en blanco entre párrafos.' }
+      - name: valores
+        label: 'Nuestros valores'
+        file: data/paginas/valor-agregado/valores.json
+        fields:
+          - name: valores
+            label: 'Valores'
+            label_singular: 'Valor'
+            widget: list
+            required: false
+            field: { name: texto, label: 'Valor', widget: text, }
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+      - name: dealsSection
+        label: 'Experiencia destacada'
+        file: data/paginas/valor-agregado/dealsSection.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+      - name: casos
+        label: 'Demandas de nulidad'
+        file: data/paginas/valor-agregado/casos.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+      - name: clientsSection
+        label: 'Clientes'
+        file: data/paginas/valor-agregado/clientsSection.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+      - name: reviewsSection
+        label: 'Testimonios'
+        file: data/paginas/valor-agregado/reviewsSection.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+      - name: talksSection
+        label: 'Videocolumna'
+        file: data/paginas/valor-agregado/talksSection.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+      - name: csrSection
+        label: 'Responsabilidad social'
+        file: data/paginas/valor-agregado/csrSection.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+      - name: cierre
+        label: 'Llamado final'
+        file: data/paginas/valor-agregado/cierre.json
+        fields:
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+  # <<< textos:valor-agregado
+
+  - name: operaciones
+    label: 'Sobre VM Legal · Experiencia destacada'
+    label_singular: Operación
+    folder: data/operaciones
+    format: json
+    extension: json
+    create: true
+    editor: { preview: false }
+    delete: true
+    identifier_field: descripcion
+    slug: '{{tipo}}-{{slug}}'
+    summary: '{{tipo}} · {{descripcion}}'
+    sortable_fields: [tipo, orden]
+    fields:
+      - name: tipo
+        label: Tipo
+        widget: select
+        options:
+          - { label: Acompañamiento en venta, value: venta }
+          - { label: Acompañamiento en adquisición, value: adquisicion }
+          - { label: Demanda promovida, value: litigio }
+      - { name: descripcion, label: Descripción, widget: string, hint: 'Ej.: Venta de Cedimed a Quirónsalud' }
+      - { name: anio, label: Año, widget: string, required: false }
+      - { name: orden, label: Orden, widget: number, value_type: int, default: 100 }
+
+  - name: casos
+    label: 'Sobre VM Legal · Demandas de nulidad'
+    label_singular: Caso
+    folder: data/casos
+    format: json
+    extension: json
+    create: true
+    editor: { preview: false }
+    delete: true
+    identifier_field: titulo
+    slug: '{{fields.orden}}-{{slug}}'
+    fields:
+      - { name: titulo, label: Tema, widget: string }
+      - { name: subtitulo, label: Subtítulo, widget: string, required: false }
+      - { name: resumen, label: Resumen de la controversia, widget: text }
+      - { name: impacto, label: Importancia e impacto, widget: list, required: false }
+      - { name: area, label: Área, widget: select, default: tributario, options: [{ label: Tributario, value: tributario }, { label: Corporativo, value: corporativo }, { label: Comercial, value: comercial }, { label: Cambiario, value: cambiario }, { label: Fusiones y adquisiciones, value: fusiones }] }
+      - { name: orden, label: Orden, widget: number, value_type: int, default: 100 }
+
+  - name: clientes
+    label: 'Sobre VM Legal · Clientes (logos)'
+    label_singular: Cliente
+    folder: data/clientes
+    format: json
+    extension: json
+    create: true
+    editor: { preview: false }
+    delete: true
+    identifier_field: nombre
+    slug: '{{slug}}'
+    media_folder: /uploads/clientes
+    public_folder: /uploads/clientes
+    fields:
+      - { name: nombre, label: Nombre, widget: string }
+      - { name: logo, label: Logo, widget: image, required: false, hint: 'PNG con fondo transparente, idealmente horizontal.' }
+      - { name: destacado, label: Mostrar en el carrusel, widget: boolean, default: false, required: false, hint: 'Solo los clientes marcados aparecen en la línea de logos.' }
+      - { name: orden, label: Orden, widget: number, value_type: int, default: 100 }
+
+  - name: resenas
+    label: 'Sobre VM Legal · Testimonios'
+    label_singular: Testimonio
+    folder: data/resenas
+    format: json
+    extension: json
+    create: true
+    editor: { preview: false }
+    delete: true
+    identifier_field: autor
+    slug: '{{slug}}'
+    fields:
+      - { name: texto, label: Testimonio, widget: text }
+      - { name: autor, label: Quién lo dice, widget: string }
+      - { name: empresa, label: Cargo y empresa, widget: string, required: false }
+      - { name: orden, label: Orden, widget: number, value_type: int, default: 100 }
+
+  - name: conferencias
+    label: 'Sobre VM Legal · Videocolumna'
+    label_singular: Video
+    folder: data/conferencias
     format: json
     extension: json
     create: true
@@ -75,29 +315,429 @@ collections:
     delete: true
     identifier_field: titulo
     slug: '{{fields.fecha}}-{{slug}}'
-    summary: '{{fecha}} · {{titulo}}'
-    sortable_fields: [fecha, titulo, area]
-    media_folder: /uploads/documentos
-    public_folder: /uploads/documentos
     fields:
       - { name: titulo, label: Título, widget: string }
       - { name: fecha, label: Fecha, widget: datetime, time_format: false, format: 'YYYY-MM-DD', date_format: 'YYYY-MM-DD' }
-      - name: area
-        label: Área
-        widget: select
-        options:
-          - { label: Tributario, value: tributario }
-          - { label: Societario, value: societario }
-          - { label: Comercial, value: comercial }
-          - { label: Cambiario, value: cambiario }
-          - { label: Aduanero, value: aduanero }
+      - { name: video, label: Enlace del video, widget: string, hint: 'Enlace de YouTube (u otra plataforma). Con YouTube se muestra la miniatura.' }
       - { name: descripcion, label: Descripción corta, widget: text, required: false }
-      - { name: palabras_clave, label: Palabras clave, widget: list, required: false, hint: 'Una por renglón. No se muestran: solo sirven para que el buscador encuentre la circular.' }
-      - { name: archivo, label: Archivo PDF, widget: file, accept: application/pdf }
-      - { name: destacado, label: Destacar arriba, widget: boolean, default: false, required: false }
+
+  - name: sostenibilidad
+    label: 'Sobre VM Legal · Responsabilidad social'
+    label_singular: Actividad
+    folder: data/sostenibilidad
+    format: json
+    extension: json
+    create: true
+    editor: { preview: false }
+    delete: true
+    identifier_field: titulo
+    slug: '{{fields.anio}}-{{slug}}'
+    media_folder: /uploads/sostenibilidad
+    public_folder: /uploads/sostenibilidad
+    fields:
+      - { name: anio, label: Año, widget: number, value_type: int }
+      - { name: titulo, label: Título, widget: string, hint: 'Ej.: Donación de insumos médicos a la Fundación X' }
+      - { name: descripcion, label: Descripción, widget: text, required: false }
+      - { name: foto, label: Foto, widget: image, required: false }
+
+  - divider: true
+
+  # >>> textos:derecho-tributario
+  - name: textos-derecho-tributario
+    label: 'Áreas · Derecho tributario'
+    label_singular: Sección
+    editor: { preview: false }
+    files:
+      - name: encabezado
+        label: 'Encabezado'
+        file: data/paginas/derecho-tributario/encabezado.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+          - { name: foto, label: 'Foto', widget: image, required: false, media_folder: /uploads/paginas, public_folder: /uploads/paginas }
+      - name: servicios
+        label: 'Servicios'
+        file: data/paginas/derecho-tributario/servicios.json
+        fields:
+          - name: servicios
+            label: 'Servicios'
+            label_singular: 'Servicio'
+            widget: list
+            required: false
+            field: { name: texto, label: 'Servicio', widget: text, }
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+      - name: propuesta
+        label: 'Propuesta de valor'
+        file: data/paginas/derecho-tributario/propuesta.json
+        fields:
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false, hint: 'Deje una línea en blanco entre párrafos.' }
+      - name: casos
+        label: 'Casos relevantes'
+        file: data/paginas/derecho-tributario/casos.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+      - name: areaTeamSection
+        label: 'Equipo del área'
+        file: data/paginas/derecho-tributario/areaTeamSection.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+      - name: preguntas
+        label: 'Preguntas frecuentes'
+        file: data/paginas/derecho-tributario/preguntas.json
+        fields:
+          - name: preguntas
+            label: 'Preguntas frecuentes'
+            label_singular: 'Pregunta'
+            widget: list
+            required: false
+            summary: '{{fields.pregunta}}'
+            fields:
+              - { name: pregunta, label: 'Pregunta', widget: string }
+              - { name: respuesta, label: 'Respuesta', widget: text }
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+      - name: docsArea
+        label: 'Circulares relacionadas'
+        file: data/paginas/derecho-tributario/docsArea.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+      - name: cierre
+        label: 'Llamado final'
+        file: data/paginas/derecho-tributario/cierre.json
+        fields:
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+  # <<< textos:derecho-tributario
+
+  # >>> textos:derecho-corporativo
+  - name: textos-derecho-corporativo
+    label: 'Áreas · Corporativo y societario'
+    label_singular: Sección
+    editor: { preview: false }
+    files:
+      - name: encabezado
+        label: 'Encabezado'
+        file: data/paginas/derecho-corporativo/encabezado.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+          - { name: foto, label: 'Foto', widget: image, required: false, media_folder: /uploads/paginas, public_folder: /uploads/paginas }
+      - name: servicios
+        label: 'Servicios'
+        file: data/paginas/derecho-corporativo/servicios.json
+        fields:
+          - name: servicios
+            label: 'Servicios'
+            label_singular: 'Servicio'
+            widget: list
+            required: false
+            field: { name: texto, label: 'Servicio', widget: text, }
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+      - name: propuesta
+        label: 'Propuesta de valor'
+        file: data/paginas/derecho-corporativo/propuesta.json
+        fields:
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false, hint: 'Deje una línea en blanco entre párrafos.' }
+      - name: areaTeamSection
+        label: 'Equipo del área'
+        file: data/paginas/derecho-corporativo/areaTeamSection.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+      - name: preguntas
+        label: 'Preguntas frecuentes'
+        file: data/paginas/derecho-corporativo/preguntas.json
+        fields:
+          - name: preguntas
+            label: 'Preguntas frecuentes'
+            label_singular: 'Pregunta'
+            widget: list
+            required: false
+            summary: '{{fields.pregunta}}'
+            fields:
+              - { name: pregunta, label: 'Pregunta', widget: string }
+              - { name: respuesta, label: 'Respuesta', widget: text }
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+      - name: docsArea
+        label: 'Circulares relacionadas'
+        file: data/paginas/derecho-corporativo/docsArea.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+      - name: cierre
+        label: 'Llamado final'
+        file: data/paginas/derecho-corporativo/cierre.json
+        fields:
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+  # <<< textos:derecho-corporativo
+
+  # >>> textos:derecho-comercial
+  - name: textos-derecho-comercial
+    label: 'Áreas · Derecho comercial'
+    label_singular: Sección
+    editor: { preview: false }
+    files:
+      - name: encabezado
+        label: 'Encabezado'
+        file: data/paginas/derecho-comercial/encabezado.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+          - { name: foto, label: 'Foto', widget: image, required: false, media_folder: /uploads/paginas, public_folder: /uploads/paginas }
+      - name: servicios
+        label: 'Servicios'
+        file: data/paginas/derecho-comercial/servicios.json
+        fields:
+          - name: servicios
+            label: 'Servicios'
+            label_singular: 'Servicio'
+            widget: list
+            required: false
+            field: { name: texto, label: 'Servicio', widget: text, }
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+      - name: propuesta
+        label: 'Propuesta de valor'
+        file: data/paginas/derecho-comercial/propuesta.json
+        fields:
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false, hint: 'Deje una línea en blanco entre párrafos.' }
+      - name: areaTeamSection
+        label: 'Equipo del área'
+        file: data/paginas/derecho-comercial/areaTeamSection.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+      - name: preguntas
+        label: 'Preguntas frecuentes'
+        file: data/paginas/derecho-comercial/preguntas.json
+        fields:
+          - name: preguntas
+            label: 'Preguntas frecuentes'
+            label_singular: 'Pregunta'
+            widget: list
+            required: false
+            summary: '{{fields.pregunta}}'
+            fields:
+              - { name: pregunta, label: 'Pregunta', widget: string }
+              - { name: respuesta, label: 'Respuesta', widget: text }
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+      - name: docsArea
+        label: 'Circulares relacionadas'
+        file: data/paginas/derecho-comercial/docsArea.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+      - name: cierre
+        label: 'Llamado final'
+        file: data/paginas/derecho-comercial/cierre.json
+        fields:
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+  # <<< textos:derecho-comercial
+
+  # >>> textos:derecho-cambiario
+  - name: textos-derecho-cambiario
+    label: 'Áreas · Derecho cambiario'
+    label_singular: Sección
+    editor: { preview: false }
+    files:
+      - name: encabezado
+        label: 'Encabezado'
+        file: data/paginas/derecho-cambiario/encabezado.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+          - { name: foto, label: 'Foto', widget: image, required: false, media_folder: /uploads/paginas, public_folder: /uploads/paginas }
+      - name: servicios
+        label: 'Servicios'
+        file: data/paginas/derecho-cambiario/servicios.json
+        fields:
+          - name: servicios
+            label: 'Servicios'
+            label_singular: 'Servicio'
+            widget: list
+            required: false
+            field: { name: texto, label: 'Servicio', widget: text, }
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+      - name: propuesta
+        label: 'Propuesta de valor'
+        file: data/paginas/derecho-cambiario/propuesta.json
+        fields:
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false, hint: 'Deje una línea en blanco entre párrafos.' }
+      - name: areaTeamSection
+        label: 'Equipo del área'
+        file: data/paginas/derecho-cambiario/areaTeamSection.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+      - name: preguntas
+        label: 'Preguntas frecuentes'
+        file: data/paginas/derecho-cambiario/preguntas.json
+        fields:
+          - name: preguntas
+            label: 'Preguntas frecuentes'
+            label_singular: 'Pregunta'
+            widget: list
+            required: false
+            summary: '{{fields.pregunta}}'
+            fields:
+              - { name: pregunta, label: 'Pregunta', widget: string }
+              - { name: respuesta, label: 'Respuesta', widget: text }
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+      - name: docsArea
+        label: 'Circulares relacionadas'
+        file: data/paginas/derecho-cambiario/docsArea.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+      - name: cierre
+        label: 'Llamado final'
+        file: data/paginas/derecho-cambiario/cierre.json
+        fields:
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+  # <<< textos:derecho-cambiario
+
+  # >>> textos:fusiones-y-adquisiciones
+  - name: textos-fusiones-y-adquisiciones
+    label: 'Áreas · Fusiones y adquisiciones'
+    label_singular: Sección
+    editor: { preview: false }
+    files:
+      - name: encabezado
+        label: 'Encabezado'
+        file: data/paginas/fusiones-y-adquisiciones/encabezado.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+          - { name: foto, label: 'Foto', widget: image, required: false, media_folder: /uploads/paginas, public_folder: /uploads/paginas }
+      - name: servicios
+        label: 'Servicios'
+        file: data/paginas/fusiones-y-adquisiciones/servicios.json
+        fields:
+          - name: servicios
+            label: 'Servicios'
+            label_singular: 'Servicio'
+            widget: list
+            required: false
+            field: { name: texto, label: 'Servicio', widget: text, }
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+      - name: propuesta
+        label: 'Propuesta de valor'
+        file: data/paginas/fusiones-y-adquisiciones/propuesta.json
+        fields:
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false, hint: 'Deje una línea en blanco entre párrafos.' }
+      - name: dealsSection
+        label: 'Casos relevantes'
+        file: data/paginas/fusiones-y-adquisiciones/dealsSection.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+      - name: areaTeamSection
+        label: 'Equipo del área'
+        file: data/paginas/fusiones-y-adquisiciones/areaTeamSection.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+      - name: preguntas
+        label: 'Preguntas frecuentes'
+        file: data/paginas/fusiones-y-adquisiciones/preguntas.json
+        fields:
+          - name: preguntas
+            label: 'Preguntas frecuentes'
+            label_singular: 'Pregunta'
+            widget: list
+            required: false
+            summary: '{{fields.pregunta}}'
+            fields:
+              - { name: pregunta, label: 'Pregunta', widget: string }
+              - { name: respuesta, label: 'Respuesta', widget: text }
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+      - name: cierre
+        label: 'Llamado final'
+        file: data/paginas/fusiones-y-adquisiciones/cierre.json
+        fields:
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+  # <<< textos:fusiones-y-adquisiciones
+
+  - divider: true
+
+  # >>> textos:equipo
+  - name: textos-equipo
+    label: 'Equipo · Textos'
+    label_singular: Sección
+    editor: { preview: false }
+    files:
+      - name: encabezado
+        label: 'Encabezado'
+        file: data/paginas/equipo/encabezado.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+          - { name: foto, label: 'Foto', widget: image, required: false, media_folder: /uploads/paginas, public_folder: /uploads/paginas }
+      - name: socias
+        label: 'Socias fundadoras'
+        file: data/paginas/equipo/socias.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+      - name: teamSection
+        label: 'Nuestros equipos (por área)'
+        file: data/paginas/equipo/teamSection.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+          - { name: consultoria_foto, label: 'Foto · Consultoria', widget: image, required: false, media_folder: /uploads/paginas, public_folder: /uploads/paginas }
+          - { name: consultoria_titulo, label: 'Título · Consultoria', widget: string, required: false }
+          - { name: litigio_foto, label: 'Foto · Litigio', widget: image, required: false, media_folder: /uploads/paginas, public_folder: /uploads/paginas }
+          - { name: litigio_titulo, label: 'Título · Litigio', widget: string, required: false }
+          - { name: corporativo_foto, label: 'Foto · Corporativo', widget: image, required: false, media_folder: /uploads/paginas, public_folder: /uploads/paginas }
+          - { name: corporativo_titulo, label: 'Título · Corporativo', widget: string, required: false }
+          - { name: cambiario_foto, label: 'Foto · Cambiario', widget: image, required: false, media_folder: /uploads/paginas, public_folder: /uploads/paginas }
+          - { name: cambiario_titulo, label: 'Título · Cambiario', widget: string, required: false }
+          - { name: administrativo_foto, label: 'Foto · Administrativo', widget: image, required: false, media_folder: /uploads/paginas, public_folder: /uploads/paginas }
+          - { name: administrativo_titulo, label: 'Título · Administrativo', widget: string, required: false }
+      - name: cierre
+        label: 'Llamado final'
+        file: data/paginas/equipo/cierre.json
+        fields:
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+  # <<< textos:equipo
 
   - name: equipo
-    label: Equipo
+    label: 'Equipo · Personas'
     label_singular: Miembro
     folder: data/equipo
     format: json
@@ -165,90 +805,40 @@ collections:
           - { name: posgrado, label: Posgrado (inglés), widget: string, required: false }
           - { name: perfil, label: Perfil (inglés), widget: text, required: false }
 
-  - name: operaciones
-    label: Experiencia destacada (M&A y demandas)
-    label_singular: Operación
-    folder: data/operaciones
-    format: json
-    extension: json
-    create: true
-    editor: { preview: false }
-    delete: true
-    identifier_field: descripcion
-    slug: '{{tipo}}-{{slug}}'
-    summary: '{{tipo}} · {{descripcion}}'
-    sortable_fields: [tipo, orden]
-    fields:
-      - name: tipo
-        label: Tipo
-        widget: select
-        options:
-          - { label: Acompañamiento en venta, value: venta }
-          - { label: Acompañamiento en adquisición, value: adquisicion }
-          - { label: Demanda promovida, value: litigio }
-      - { name: descripcion, label: Descripción, widget: string, hint: 'Ej.: Venta de Cedimed a Quirónsalud' }
-      - { name: anio, label: Año, widget: string, required: false }
-      - { name: orden, label: Orden, widget: number, value_type: int, default: 100 }
+  - divider: true
 
-  - name: casos
-    label: Demandas de nulidad (casos relevantes)
-    label_singular: Caso
-    folder: data/casos
-    format: json
-    extension: json
-    create: true
+  # >>> textos:novedades
+  - name: textos-novedades
+    label: 'Publicaciones · Textos'
+    label_singular: Sección
     editor: { preview: false }
-    delete: true
-    identifier_field: titulo
-    slug: '{{fields.orden}}-{{slug}}'
-    fields:
-      - { name: titulo, label: Tema, widget: string }
-      - { name: subtitulo, label: Subtítulo, widget: string, required: false }
-      - { name: resumen, label: Resumen de la controversia, widget: text }
-      - { name: impacto, label: Importancia e impacto, widget: list, required: false }
-      - { name: area, label: Área, widget: select, default: tributario, options: [{ label: Tributario, value: tributario }, { label: Corporativo, value: corporativo }, { label: Comercial, value: comercial }, { label: Cambiario, value: cambiario }, { label: Fusiones y adquisiciones, value: fusiones }] }
-      - { name: orden, label: Orden, widget: number, value_type: int, default: 100 }
+    files:
+      - name: encabezado
+        label: 'Encabezado'
+        file: data/paginas/novedades/encabezado.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+      - name: circulares
+        label: 'Circulares'
+        file: data/paginas/novedades/circulares.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+      - name: cierre
+        label: 'Llamado final'
+        file: data/paginas/novedades/cierre.json
+        fields:
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+  # <<< textos:novedades
 
-  - name: clientes
-    label: Clientes (logos)
-    label_singular: Cliente
-    folder: data/clientes
-    format: json
-    extension: json
-    create: true
-    editor: { preview: false }
-    delete: true
-    identifier_field: nombre
-    slug: '{{slug}}'
-    media_folder: /uploads/clientes
-    public_folder: /uploads/clientes
-    fields:
-      - { name: nombre, label: Nombre, widget: string }
-      - { name: logo, label: Logo, widget: image, required: false, hint: 'PNG con fondo transparente, idealmente horizontal.' }
-      - { name: destacado, label: Mostrar en el carrusel, widget: boolean, default: false, required: false, hint: 'Solo los clientes marcados aparecen en la línea de logos.' }
-      - { name: orden, label: Orden, widget: number, value_type: int, default: 100 }
-
-  - name: resenas
-    label: Testimonios de clientes
-    label_singular: Testimonio
-    folder: data/resenas
-    format: json
-    extension: json
-    create: true
-    editor: { preview: false }
-    delete: true
-    identifier_field: autor
-    slug: '{{slug}}'
-    fields:
-      - { name: texto, label: Testimonio, widget: text }
-      - { name: autor, label: Quién lo dice, widget: string }
-      - { name: empresa, label: Cargo y empresa, widget: string, required: false }
-      - { name: orden, label: Orden, widget: number, value_type: int, default: 100 }
-
-  - name: conferencias
-    label: Videocolumna (videos)
-    label_singular: Video
-    folder: data/conferencias
+  - name: documentos
+    label: 'Publicaciones · Circulares'
+    label_singular: Circular
+    folder: data/documentos
     format: json
     extension: json
     create: true
@@ -256,54 +846,103 @@ collections:
     delete: true
     identifier_field: titulo
     slug: '{{fields.fecha}}-{{slug}}'
+    summary: '{{fecha}} · {{titulo}}'
+    sortable_fields: [fecha, titulo, area]
+    media_folder: /uploads/documentos
+    public_folder: /uploads/documentos
     fields:
       - { name: titulo, label: Título, widget: string }
       - { name: fecha, label: Fecha, widget: datetime, time_format: false, format: 'YYYY-MM-DD', date_format: 'YYYY-MM-DD' }
-      - { name: video, label: Enlace del video, widget: string, hint: 'Enlace de YouTube (u otra plataforma). Con YouTube se muestra la miniatura.' }
+      - name: area
+        label: Área
+        widget: select
+        options:
+          - { label: Tributario, value: tributario }
+          - { label: Societario, value: societario }
+          - { label: Comercial, value: comercial }
+          - { label: Cambiario, value: cambiario }
+          - { label: Aduanero, value: aduanero }
       - { name: descripcion, label: Descripción corta, widget: text, required: false }
+      - { name: palabras_clave, label: Palabras clave, widget: list, required: false, hint: 'Una por renglón. No se muestran: solo sirven para que el buscador encuentre la circular.' }
+      - { name: archivo, label: Archivo PDF, widget: file, accept: application/pdf }
+      - { name: destacado, label: Destacar arriba, widget: boolean, default: false, required: false }
 
-  - name: sostenibilidad
-    label: Sostenibilidad (responsabilidad social)
-    label_singular: Actividad
-    folder: data/sostenibilidad
-    format: json
-    extension: json
-    create: true
-    editor: { preview: false }
-    delete: true
-    identifier_field: titulo
-    slug: '{{fields.anio}}-{{slug}}'
-    media_folder: /uploads/sostenibilidad
-    public_folder: /uploads/sostenibilidad
-    fields:
-      - { name: anio, label: Año, widget: number, value_type: int }
-      - { name: titulo, label: Título, widget: string, hint: 'Ej.: Donación de insumos médicos a la Fundación X' }
-      - { name: descripcion, label: Descripción, widget: text, required: false }
-      - { name: foto, label: Foto, widget: image, required: false }
+  - divider: true
 
-  - name: reconocimientos
-    label: Afiliaciones y reconocimientos
-    label_singular: Reconocimiento o afiliación
-    folder: data/reconocimientos
-    format: json
-    extension: json
-    create: true
+  # >>> textos:contacto
+  - name: textos-contacto
+    label: 'Contacto'
+    label_singular: Sección
     editor: { preview: false }
-    delete: true
-    identifier_field: nombre
-    slug: '{{slug}}'
-    media_folder: /uploads/reconocimientos
-    public_folder: /uploads/reconocimientos
-    fields:
-      - { name: nombre, label: Nombre, widget: string }
-      - { name: logo, label: Logo, widget: image, required: false }
-      - { name: anio, label: Año o edición, widget: string, required: false, hint: 'Ej.: Latin America 2026' }
-      - { name: distincion, label: Distinción o tipo, widget: string, required: false, hint: 'Ej.: Firma recomendada en Tax · Afiliados' }
-      - { name: enlace, label: Enlace, widget: string, required: false }
-      - { name: orden, label: Orden, widget: number, value_type: int, default: 100 }
+    files:
+      - name: encabezado
+        label: 'Encabezado'
+        file: data/paginas/contacto/encabezado.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+      - name: formulario
+        label: 'Formulario'
+        file: data/paginas/contacto/formulario.json
+        fields:
+          - { name: titulo_formulario, label: 'Título del formulario', widget: string, required: false }
+  # <<< textos:contacto
+
+  # >>> textos:trabaje-con-nosotros
+  - name: textos-trabaje-con-nosotros
+    label: 'Trabaje con nosotros'
+    label_singular: Sección
+    editor: { preview: false }
+    files:
+      - name: encabezado
+        label: 'Encabezado'
+        file: data/paginas/trabaje-con-nosotros/encabezado.json
+        fields:
+          - { name: antetitulo, label: 'Antetítulo (línea pequeña de arriba)', widget: string, required: false }
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+      - name: que-ofrecemos
+        label: 'Qué ofrecemos'
+        file: data/paginas/trabaje-con-nosotros/que-ofrecemos.json
+        fields:
+          - { name: titulo, label: 'Título', widget: text, required: false, hint: 'Enter = salto de línea. *Entre asteriscos* = cursiva.' }
+          - name: puntos
+            label: 'Puntos'
+            label_singular: 'Punto'
+            widget: list
+            required: false
+            field: { name: texto, label: 'Punto', widget: text, hint: '**Entre dobles asteriscos** = negrita.', }
+          - { name: texto, label: 'Texto', widget: text, required: false }
+          - { name: titulo_formulario, label: 'Título del formulario', widget: string, required: false }
+  # <<< textos:trabaje-con-nosotros
+
+  - divider: true
+
+  # >>> textos:general
+  - name: textos-general
+    label: 'Datos de contacto y pie de página'
+    editor: { preview: false }
+    files:
+      - name: contacto
+        label: 'Teléfono, correo y dirección'
+        file: data/paginas/general/contacto.json
+        fields:
+          - { name: telefono, label: 'Teléfono', widget: string, required: false, hint: 'Se actualiza en todo el sitio. Ej.: +57 604 444 2346' }
+          - { name: correo, label: 'Correo', widget: string, required: false, hint: 'Se actualiza en todo el sitio y en los formularios.' }
+          - { name: direccion, label: 'Dirección (página de contacto)', widget: text, required: false }
+          - { name: horario, label: 'Horario', widget: text, required: false }
+      - name: pie
+        label: 'Pie de página'
+        file: data/paginas/general/pie.json
+        fields:
+          - { name: direccion_1, label: 'Dirección, línea 1', widget: string, required: false }
+          - { name: direccion_2, label: 'Dirección, línea 2', widget: string, required: false }
+          - { name: copyright, label: 'Derechos reservados', widget: string, required: false }
+  # <<< textos:general
 
   - name: sitio
-    label: Configuración del sitio
+    label: 'Aviso emergente'
     editor: { preview: false }
     files:
       - name: sitio
