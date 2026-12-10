@@ -78,7 +78,12 @@
       // La llave debe poder escribir en el repositorio; si no, el panel no guardaría.
       var r = await fetch('https://api.github.com/repos/' + REPO, { headers: { Authorization: 'Bearer ' + token } });
       var repo = r.ok ? await r.json() : null;
-      if (!repo || !repo.permissions || !repo.permissions.push) throw new Error('La llave no tiene permiso de escritura en ' + REPO + '.');
+      if (!repo || !repo.permissions || !repo.permissions.push) throw new Error('La cuenta de esta llave no puede escribir en ' + REPO + '.');
+      // permissions.push es el rol de la cuenta, no el de la llave. La única prueba real es
+      // escribir: un blob suelto no crea commit ni cambia el sitio.
+      var w = await fetch('https://api.github.com/repos/' + REPO + '/git/blobs', {
+        method: 'POST', headers: { Authorization: 'Bearer ' + token }, body: JSON.stringify({ content: 'prueba' }) });
+      if (!w.ok) throw new Error('La llave solo puede leer. En GitHub, edítela y ponga Contents: Read and write.');
 
       $('go').textContent = 'Cifrando…';
       var salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));

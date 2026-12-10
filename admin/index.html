@@ -113,11 +113,16 @@
       catch (err) { throw new Error('credenciales'); }
       // Formato que el panel lee al arrancar; él mismo completa los datos del usuario.
       if (!(await valid(token))) throw new Error('llave');
+      // Una llave de solo lectura abre el panel pero falla al guardar: mejor avisar aquí.
+      var w = await fetch('https://api.github.com/repos/vmlegal01-hub/vmlegal/git/blobs', {
+        method: 'POST', headers: { Authorization: 'Bearer ' + token }, body: JSON.stringify({ content: 'prueba' }) });
+      if (w.status === 403 || w.status === 404) throw new Error('lectura');
       localStorage.setItem(KEY, JSON.stringify({ backendName: 'github', token: token }));
       loadPanel();
     } catch (err) {
       msg.textContent = err.message === 'sin-acceso' ? 'El acceso todavía no está configurado.'
         : err.message === 'llave' ? 'El acceso venció. Pídale a su agencia web que lo renueve.'
+        : err.message === 'lectura' ? 'El acceso no tiene permiso para guardar cambios. Avísele a su agencia web.'
         : 'Usuario o contraseña incorrectos.';
       go.disabled = false; go.textContent = 'Ingresar';
     }
