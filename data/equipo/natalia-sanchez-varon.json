@@ -1,20 +1,14 @@
 {
   "nombre": "Natalia Sánchez Varón",
+  "orden": 50,
   "socio": false,
   "cargo": "Abogada",
-  "foto": "",
+  "area": "Consultoría, fusiones y adquisiciones",
+  "foto": "/uploads/equipo/CA-4932.webp",
   "pregrado": "Derecho, Universidad EAFIT",
   "posgrado": "Especialización en Derecho de los Negocios (en curso), Universidad Externado de Colombia",
   "perfil": "Abogada de la Universidad EAFIT. Realizó su énfasis en Derecho Financiero y Bursátil. Su práctica se ha enfocado en acompañamiento corporativo y tributario. Hace parte de la firma desde el año 2023.",
-  "orden": 50,
-  "area": "Consultoría, fusiones y adquisiciones",
-  "en": {
-    "cargo": "Lawyer",
-    "area": "Advisory, mergers and acquisitions",
-    "pregrado": "Law, Universidad EAFIT",
-    "posgrado": "Specialization in Business Law (in progress), Universidad Externado de Colombia",
-    "perfil": "Lawyer from Universidad EAFIT, with an emphasis in Financial and Securities Law. Her practice focuses on corporate and tax advice. She joined the firm in 2023."
-  },
+  "foto_perfil": "",
   "equipos": [
     "corporativo"
   ],
@@ -23,11 +17,18 @@
     "comercial",
     "fusiones"
   ],
+  "linkedin": "",
   "idiomas": [],
+  "experiencia": "",
+  "docencia": [],
   "publicaciones": [],
   "membresias": [],
   "reconocimientos": [],
-  "docencia": [],
-  "experiencia": "",
-  "linkedin": ""
+  "en": {
+    "cargo": "Lawyer",
+    "area": "Advisory, mergers and acquisitions",
+    "pregrado": "Law, Universidad EAFIT",
+    "posgrado": "Specialization in Business Law (in progress), Universidad Externado de Colombia",
+    "perfil": "Lawyer from Universidad EAFIT, with an emphasis in Financial and Securities Law. Her practice focuses on corporate and tax advice. She joined the firm in 2023."
+  }
 }
