@@ -4,28 +4,29 @@
   "socio": false,
   "cargo": "Estudiante de Derecho",
   "area": "",
-  "foto": "",
+  "foto": "/uploads/equipo/CA-5043.webp",
   "pregrado": "Derecho (en curso), Universidad EAFIT",
   "posgrado": "",
   "perfil": "",
-  "en": {
-    "cargo": "Law student",
-    "area": "",
-    "pregrado": "Law (in progress), Universidad EAFIT",
-    "posgrado": "",
-    "perfil": ""
-  },
+  "foto_perfil": "",
   "equipos": [
     "litigio"
   ],
   "practicas": [
     "litigio"
   ],
+  "linkedin": "",
   "idiomas": [],
+  "experiencia": "",
+  "docencia": [],
   "publicaciones": [],
   "membresias": [],
   "reconocimientos": [],
-  "docencia": [],
-  "experiencia": "",
-  "linkedin": ""
+  "en": {
+    "cargo": "Law student",
+    "area": "",
+    "pregrado": "Law (in progress), Universidad EAFIT",
+    "posgrado": "",
+    "perfil": ""
+  }
 }
